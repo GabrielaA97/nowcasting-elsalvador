@@ -61,10 +61,10 @@ EXP_CM,BCR,2026-06,1,
 EXP_MO,BCR,2026-06,1,
 EXP_MP,BCR,2026-06,1,
 EXP_MT,BCR,2026-06,1,
-IMP_CO,BCR,2026-06,1,
+IMP_CO,BCR,2026-06,0,Mostly zeros since 2023 (185 zero months): growth rate undefined; caused DFM estimation failures in 2025-2026
 IMP_AG,BCR,2026-06,1,
 IMP_MC,BCR,2026-06,1,
-IMP_AC,BCR,2026-06,1,
+IMP_AC,BCR,2026-06,0,Mostly zeros (166 zero months): growth rate undefined
 IMP_CP,BCR,2026-06,1,
 IMP_IM,BCR,2026-06,1,
 IMP_SE,BCR,2026-06,1,
@@ -107,7 +107,7 @@ INGC_SEM,BCR,2026-06,1,
 INGC_TRP,BCR,2024-06,0,Sin actualizar después de 2024-06
 GPC,BCR,2026-06,1,
 GIP,BCR,2026-06,1,
-BFG,BCR,2026-06,1,
+BFG,BCR,2026-06,0,Fiscal balance changes sign: monthly growth rate not meaningful (79 values above 200%)
 M3,BCR,2026-06,1,
 CTC,BCR,2026-06,1,
 CCO,BCR,2026-06,1,
