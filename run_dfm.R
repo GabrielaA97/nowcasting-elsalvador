@@ -15,12 +15,24 @@
 REESTIMATE <- "annual"
 TEST_END   <- "2026-09-01"   # last quarter nowcast (2026Q3, GDP not yet published)
 
-# Folder that contains this script = project base (Data/, Models/)
+# Project folder (must contain Models/DMF.R). If detection fails, write the
+# path here, e.g. BASE_DIR_MANUAL <- "C:/Users/me/ESA-gdp-nowcasting"
+BASE_DIR_MANUAL <- ""
+
+candidates <- c(BASE_DIR_MANUAL, getwd())
 args     <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
-base_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else
-            if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable())
-              dirname(rstudioapi::getSourceEditorContext()$path) else getwd()
+if (length(file_arg)) candidates <- c(candidates, dirname(normalizePath(file_arg)))
+src <- tryCatch(dirname(normalizePath(sys.frame(1)$ofile)), error = function(e) "")
+candidates <- c(candidates, src)
+if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable())
+  candidates <- c(candidates, tryCatch(dirname(rstudioapi::getSourceEditorContext()$path),
+                                       error = function(e) ""))
+candidates <- candidates[nzchar(candidates)]
+ok <- candidates[file.exists(file.path(candidates, "Models", "DMF.R"))]
+if (!length(ok)) stop("Project folder not found. Set BASE_DIR_MANUAL at the top of run_dfm.R ",
+                      "to the folder that contains Models/DMF.R")
+base_dir <- normalizePath(ok[1], winslash = "/")
 
 # Packages (installed only if missing)
 need <- c("tidyverse", "remotes")
