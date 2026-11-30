@@ -1,5 +1,5 @@
 # =============================================================================
-# run_dfm.R — Run the DFM on the November 2026 data (107 series, 2026M6)
+# run_dfm.R — Run the DFM on the November 2026 data (107 series, data through 2026M10)
 #
 # From this folder:   Rscript run_dfm.R
 # (RStudio: open this file, then Source)
@@ -13,7 +13,7 @@
 # =============================================================================
 
 REESTIMATE <- "annual"
-TEST_END   <- "2026-06-01"   # last quarter nowcast (2026Q2, GDP not yet published)
+TEST_END   <- "2026-09-01"   # last quarter nowcast (2026Q3, GDP not yet published)
 
 # Folder that contains this script = project base (Data/, Models/)
 args     <- commandArgs(trailingOnly = FALSE)
