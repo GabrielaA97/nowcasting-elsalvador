@@ -85,6 +85,8 @@ GDP_PUB_LAG <- 3L
 # below 0.05% at iteration 100. Using 500 multiplies runtime by 5x.
 # Compare RMSE at 100 vs 500 iterations — if difference < 0.001, keep 100.
 DFM_MAX_ITER <- as.integer(Sys.getenv("ESA_DFM_MAX_ITER", "100"))
+# EM iteration counts to retry with if estimation fails (comma-separated)
+DFM_RETRY_ITER <- as.integer(strsplit(Sys.getenv("ESA_DFM_RETRY_ITER", "20,10,5"), ",")[[1]])
 
 # ROLLING=TRUE  : re-estimate DFM at each origin (methodologically correct)
 # ROLLING=FALSE : estimate once on first training window, apply to all origins
@@ -262,6 +264,7 @@ model_age_q_vec              <- rep(NA_integer_, length(test_dates))
 output_dfm                   <- NULL   # current DFM model object
 last_successful_train_cutoff <- NA_Date_  # cutoff date of model in output_dfm
 n_fallback                   <- 0L      # count of fallback uses
+n_retry                      <- 0L      # estimations that needed fewer EM iterations
 
 for (i in seq_along(test_dates)) {
   nowcast_date <- test_dates[i]
@@ -304,19 +307,32 @@ for (i in seq_along(test_dates)) {
     (REESTIMATE == "annual" && as.integer(format(nowcast_date, "%m")) == 3L)
   
   if (should_estimate) {
-    output_dfm_new <- tryCatch({
-      dfm(
-        data     = train_raw,
-        blocks   = block_cols,
-        max_iter = DFM_MAX_ITER
-      )
-    }, error = function(e) {
-      cat("    DFM estimation failed [", as.character(nowcast_date),
-          "] :", conditionMessage(e), "\n")
+    # Try the configured number of EM iterations first; if the EM step
+    # breaks down numerically (singular matrices -> NaN/Inf), retry with
+    # fewer iterations before falling back to the previous window's model.
+    output_dfm_new <- NULL
+    for (it in unique(c(DFM_MAX_ITER, DFM_RETRY_ITER))) {
+      output_dfm_new <- tryCatch({
+        dfm(
+          data     = train_raw,
+          blocks   = block_cols,
+          max_iter = it
+        )
+      }, error = function(e) {
+        cat("    DFM estimation failed [", as.character(nowcast_date),
+            "] with max_iter =", it, ":", conditionMessage(e), "\n")
+        NULL
+      })
+      if (!is.null(output_dfm_new)) {
+        if (it != DFM_MAX_ITER)
+          cat("    -> Re-estimated with max_iter =", it, "\n")
+        n_retry <- n_retry + (it != DFM_MAX_ITER)
+        break
+      }
+    }
+    if (is.null(output_dfm_new))
       cat("    -> Using previous window model as fallback.\n")
-      NULL
-    })
-    
+
     if (!is.null(output_dfm_new)) {
       # Estimation succeeded — update model and its cutoff
       output_dfm                   <- output_dfm_new
@@ -383,6 +399,7 @@ for (i in seq_along(test_dates)) {
       "\n", sep = "")
 }
 
+cat("\nEstimations that needed fewer EM iterations:", n_retry, "\n")
 cat("\nTotal fallbacks used:", n_fallback, "out of", length(test_dates),
     "windows\n")
 
