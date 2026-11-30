@@ -1,6 +1,7 @@
 """
 download_gee_satellite.py
-Monthly satellite indicators for El Salvador from Google Earth Engine:
+Monthly satellite indicators from Google Earth Engine, for one or several
+countries (default: El Salvador, Paraguay, Trinidad and Tobago):
 
   NTL_VIIRS  : night-time lights, VIIRS DNB monthly composite (stray-light
                corrected), mean radiance (nW/cm2/sr), 2014-01 onward
@@ -23,8 +24,9 @@ non-commercial research). Check with ITD before using an IMF account.
 
 Usage
 -----
-python download_gee_satellite.py --project YOUR_GEE_PROJECT --start 2012-01 --out satellite_SLV.csv
-    [--country "El Salvador"]
+python download_gee_satellite.py --project YOUR_GEE_PROJECT --start 2012-01
+    -> satellite_SLV.csv, satellite_PRY.csv, satellite_TTO.csv
+python download_gee_satellite.py --project YOUR_GEE_PROJECT --countries SLV   # one country
 
 Author : Gabriela Aquino
 """
@@ -72,13 +74,39 @@ def monthly_series(collection_id, band, geom, scale, months, reducer="mean",
     return pd.DataFrame(rows).set_index("date")
 
 
+COUNTRIES = {"SLV": "El Salvador", "PRY": "Paraguay", "TTO": "Trinidad and Tobago"}
+
+
+def download_country(iso, name, months, todo):
+    geom = country_geom(name)
+    out = pd.DataFrame(index=months)
+    if "NTL_VIIRS" in todo:
+        s = monthly_series("NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG", "avg_rad", geom, 500,
+                           months[months >= "2014-01-01"])
+        out["NTL_VIIRS"], out["NTL_VIIRS_n"] = s["value"], s["n_images"]
+    if "NTL_BM" in todo:
+        s = monthly_series("NASA/VIIRS/002/VNP46A2", "Gap_Filled_DNB_BRDF_Corrected_NTL", geom, 500,
+                           months[months >= "2012-01-01"])
+        out["NTL_BM"], out["NTL_BM_ndays"] = s["value"], s["n_images"]
+    if "NO2" in todo:
+        s = monthly_series("COPERNICUS/S5P/OFFL/L3_NO2", "tropospheric_NO2_column_number_density",
+                           geom, 1113, months[months >= "2018-07-01"],
+                           fallback_id="COPERNICUS/S5P/NRTI/L3_NO2")
+        out["NO2"], out["NO2_n"] = s["value"], s["n_images"]
+    if "PCP" in todo:
+        s = monthly_series("UCSB-CHG/CHIRPS/DAILY", "precipitation", geom, 5566, months, agg="sum")
+        out["PCP"], out["PCP_ndays"] = s["value"], s["n_images"]
+    out.index.name = "date"
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True, help="Google Cloud project registered for Earth Engine")
-    ap.add_argument("--country", default="El Salvador")
+    ap.add_argument("--countries", default="SLV,PRY,TTO", help="ISO3 codes: SLV, PRY, TTO")
     ap.add_argument("--start", default="2012-01")
     ap.add_argument("--end", default=date.today().strftime("%Y-%m"))
-    ap.add_argument("--out", default="satellite_SLV.csv")
+    ap.add_argument("--outdir", default=".")
     ap.add_argument("--only", default="NTL_VIIRS,NTL_BM,NO2,PCP")
     a = ap.parse_args()
 
@@ -88,34 +116,19 @@ def main():
         ee.Authenticate()
         ee.Initialize(project=a.project)
 
-    geom = country_geom(a.country)
     months = month_starts(a.start, a.end)
     todo = a.only.split(",")
-    out = pd.DataFrame(index=months)
-
-    if "NTL_VIIRS" in todo:
-        s = monthly_series("NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG", "avg_rad", geom, 500,
-                           months[months >= "2014-01-01"])
-        out["NTL_VIIRS"], out["NTL_VIIRS_n"] = s["value"], s["n_images"]
-
-    if "NTL_BM" in todo:
-        s = monthly_series("NASA/VIIRS/002/VNP46A2", "Gap_Filled_DNB_BRDF_Corrected_NTL", geom, 500,
-                           months[months >= "2012-01-01"])
-        out["NTL_BM"], out["NTL_BM_ndays"] = s["value"], s["n_images"]
-
-    if "NO2" in todo:
-        s = monthly_series("COPERNICUS/S5P/OFFL/L3_NO2", "tropospheric_NO2_column_number_density",
-                           geom, 1113, months[months >= "2018-07-01"],
-                           fallback_id="COPERNICUS/S5P/NRTI/L3_NO2")
-        out["NO2"], out["NO2_n"] = s["value"], s["n_images"]
-
-    if "PCP" in todo:
-        s = monthly_series("UCSB-CHG/CHIRPS/DAILY", "precipitation", geom, 5566, months, agg="sum")
-        out["PCP"], out["PCP_ndays"] = s["value"], s["n_images"]
-
-    out.index.name = "date"
-    out.to_csv(a.out, date_format="%Y-%m-%d")
-    print(f"\nSaved {a.out}: {out.shape[0]} months, columns {list(out.columns)}")
+    for iso in a.countries.split(","):
+        name = COUNTRIES[iso.strip().upper()]
+        print(f"\n=== {name} ===", flush=True)
+        try:
+            out = download_country(iso, name, months, todo)
+        except Exception as e:  # keep going with the other countries
+            print(f"  FAILED for {name}: {e}")
+            continue
+        path = f"{a.outdir}/satellite_{iso.upper()}.csv"
+        out.to_csv(path, date_format="%Y-%m-%d")
+        print(f"Saved {path}: {out.shape[0]} months")
     print("Check the *_n / *_ndays columns: the last month is usually incomplete.")
 
 
