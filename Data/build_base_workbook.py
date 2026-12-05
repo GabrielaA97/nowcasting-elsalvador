@@ -73,6 +73,7 @@ def apply_update(data, codemap_csv, parsed_csv, log):
         if len(cols) != 1:
             raise ValueError(f"{r['code']}: label '{r['source_label']}' matched {cols}")
         new = pd.to_numeric(src[cols[0]], errors="coerce").dropna()
+        new = new[new.index >= data.index.min()]          # sample starts where the base starts (2005-01)
         old = data[r["code"]].reindex(new.index)
         changed = int(((new - old).abs() > 1e-9).sum() + (old.isna() & new.notna()).sum())
         data = data.reindex(data.index.union(new.index))
