@@ -1,0 +1,8 @@
+code,source_label
+PRO_ENER,Producción
+CON_ENER,Consumo /2
+CON_APA_CEM,Consumo /5
+TRAN_CAR_AE,Transporte de carga aérea
+TRAN_CAR_MR,Transporte de carga marítima
+ENT_PAS,Entrada
+SAL_PAS,Salida
