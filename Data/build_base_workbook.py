@@ -68,7 +68,8 @@ def apply_update(data, codemap_csv, parsed_csv, log):
     cmap = pd.read_csv(codemap_csv)
     src = pd.read_csv(parsed_csv, index_col=0, parse_dates=True)
     for _, r in cmap.iterrows():
-        cols = [c for c in src.columns if str(c).strip().startswith(r["source_label"])]
+        cols = [c for c in src.columns if str(c).strip() == r["source_label"]] or \
+               [c for c in src.columns if str(c).strip().startswith(r["source_label"])]
         if len(cols) != 1:
             raise ValueError(f"{r['code']}: label '{r['source_label']}' matched {cols}")
         new = pd.to_numeric(src[cols[0]], errors="coerce").dropna()

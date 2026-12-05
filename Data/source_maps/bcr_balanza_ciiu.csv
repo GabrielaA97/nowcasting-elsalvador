@@ -1,0 +1,23 @@
+code,source_label
+EXP_CO,Exportaciones | Café Oro
+EXP_AG,Exportaciones | Resto de productos
+EXP_MC,Exportaciones | B. Explotación
+EXP_AC,Exportaciones | Azúcar
+EXP_CP,Exportaciones | Café procesado
+EXP_IM,Exportaciones | Resto de productos.1
+EXP_SE,Exportaciones | D. Suministro
+EXP_CM,Exportaciones | G. Comercio
+EXP_MO,Exportaciones | Maquila de Otros
+EXP_MP,Exportaciones | Maquila de Prendas
+EXP_MT,Exportaciones | Maquila de Productos Textiles
+IMP_CO,Importaciones | Café Oro
+IMP_AG,Importaciones | Resto de productos
+IMP_MC,Importaciones | B. Explotación
+IMP_AC,Importaciones | Azúcar
+IMP_CP,Importaciones | Café procesado
+IMP_IM,Importaciones | Resto de productos.1
+IMP_SE,Importaciones | D. Suministro
+IMP_CM,Importaciones | G. Comercio
+IMP_MO,Importaciones | Maquila de Otros
+IMP_MP,Importaciones | Maquila de Prendas
+IMP_MT,Importaciones | Maquila de Productos Textiles
