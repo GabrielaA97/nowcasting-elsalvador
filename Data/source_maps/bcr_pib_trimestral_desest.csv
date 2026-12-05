@@ -1,0 +1,21 @@
+code,source_label
+GDP,Producto Interno Bruto trimestral por el enfoque de la producción
+GDP_AG,A. Agricultura
+GDP_EM,B. Explotación
+GDP_IN,C. Industrias
+GDP_EG,D. Suministro de electricidad
+GDP_AA,E. Suministro de agua
+GDP_CO,F. Construcción
+GDP_CP,G. Comercio
+GDP_TA,H. Transporte
+GDP_AS,I. Actividades de alojamiento
+GDP_IC,J. Información
+GDP_FS,K. Actividades financieras
+GDP_AI,L. Actividades inmobiliarias
+GDP_AP,M. Actividades profesionales
+GDP_SA,N. Actividades de servicios administrativos
+GDP_PD,O. Administración pública
+GDP_EN,P. Enseñanza
+GDP_SH,Q. Actividades de atención
+GDP_AE,R. Actividades artísticas
+GDP_OA,S. Otras actividades
