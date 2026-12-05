@@ -3,11 +3,20 @@ into a tidy monthly table (date index, one column per series row) + a _status co
 import re, sys, pandas as pd
 f, out = sys.argv[1:3]
 d = pd.read_csv(f, header=None, encoding="utf-8")
-hdr_row = next(i for i in range(len(d)) if str(d.iloc[i, 0]).strip() in ("Concepto", ""))
+hdr_row = next(i for i in range(len(d)) if str(d.iloc[i, 0]).strip() == "Concepto")
 hdr = d.iloc[hdr_row, 1:].astype(str)
 m = hdr.str.extract(r"^\s*(\d{4})-(\d{1,2})\s*(?:\((\w)\))?")
-dates = pd.to_datetime(m[0] + "-" + m[1].str.zfill(2) + "-01")
-rows = d.iloc[hdr_row + 1:]
+if m[0].notna().mean() > 0.5:          # format A: '2012-1(r)' in one header row
+    dates = pd.to_datetime(m[0] + "-" + m[1].str.zfill(2) + "-01")
+    first_data = hdr_row + 1
+else:                                   # format B: years in one row, 'Ene (r)' in the next
+    MES = {k: i + 1 for i, k in enumerate("Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split())}
+    yrs = pd.to_numeric(d.iloc[hdr_row, 1:], errors="coerce").ffill()
+    mon = d.iloc[hdr_row + 1, 1:].astype(str).str.extract(r"(Ene|Feb|Mar|Abr|May|Jun|Jul|Ago|Sep|Oct|Nov|Dic)\s*(?:\((\w)\))?")
+    dates = pd.to_datetime([f"{int(y)}-{MES[mo]:02d}-01" if isinstance(mo, str) else None for y, mo in zip(yrs, mon[0])])
+    m = pd.DataFrame({2: mon[1].values})
+    first_data = hdr_row + 2
+rows = d.iloc[first_data:]
 rows = rows[rows.iloc[:, 1:].apply(pd.to_numeric, errors="coerce").notna().any(axis=1)]
 names = rows[0].astype(str).str.strip().str.replace(r"^\d+(\.\d+)*\s+", "", regex=True)
 t = pd.DataFrame(rows.iloc[:, 1:].apply(pd.to_numeric, errors="coerce").values.T,

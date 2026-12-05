@@ -1,0 +1,11 @@
+code,source_label
+IVAE_TOT,IVAE
+IVAE_AG,Agricultura
+IVAE_IN,Índice de Producción Industrial
+IVAE_CO,Construcción
+IVAE_CT,Comercio
+IVAE_IC,Información
+IVAE_AF,Actividades financieras
+IVAE_AI,Actividades inmobiliarias
+IVAE_AP,Actividades profesionales
+IVAE_AA,Actividades de administración pública
