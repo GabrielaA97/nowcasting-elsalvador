@@ -131,6 +131,9 @@ def main():
     code2src = {c.strip(): r for _, r in src.iterrows() for c in str(r["codes"]).split(";")}
     md["source_id"] = [code2src[c]["source_id"] if c in code2src else "" for c in codes]
     md["source_url"] = [code2src[c]["url"] if c in code2src else "" for c in codes]
+    md["months_lag_calendar"] = [code2src[c].get("months_lag_calendar", "") if c in code2src else "" for c in codes]
+    md["lag_check"] = ["" if v in ("", None) or pd.isna(v) else ("OK" if int(v) == int(m) else f"REVISAR: modelo {int(m)}, calendario {int(v)}")
+                       for v, m in zip(md["months_lag_calendar"], md["months_lag"])]
 
     # ---- write -----------------------------------------------------------
     with pd.ExcelWriter(a.out, engine="openpyxl") as xw:
