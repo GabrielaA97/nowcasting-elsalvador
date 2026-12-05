@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--selection", required=True)
     ap.add_argument("--deflmap", required=True)
     ap.add_argument("--update", nargs="*", default=[])
+    ap.add_argument("--sources", default=None, help="sources.csv registry")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -126,6 +127,10 @@ def main():
     })
     upd = {c: (f, d0, d1) for c, f, d0, d1, _ in log}
     md["last_update_file"] = [upd[c][0] if c in upd else "" for c in codes]
+    src = pd.read_csv(a.sources) if a.sources else pd.DataFrame(columns=["source_id", "codes", "url"])
+    code2src = {c.strip(): r for _, r in src.iterrows() for c in str(r["codes"]).split(";")}
+    md["source_id"] = [code2src[c]["source_id"] if c in code2src else "" for c in codes]
+    md["source_url"] = [code2src[c]["url"] if c in code2src else "" for c in codes]
 
     # ---- write -----------------------------------------------------------
     with pd.ExcelWriter(a.out, engine="openpyxl") as xw:
@@ -133,6 +138,8 @@ def main():
         data.to_excel(xw, sheet_name="DATA")
         defl.loc[: defl.dropna(how="all").index.max()].rename_axis("date").to_excel(xw, sheet_name="DEFLATORS")
         md.to_excel(xw, sheet_name="METADATA", index=False)
+        cov = md.groupby("source_id").size() if len(src) else pd.Series(dtype=int)
+        src.assign(series_in_base=src["source_id"].map(cov).fillna(0).astype(int)).to_excel(xw, sheet_name="SOURCES", index=False)
     wb = openpyxl.load_workbook(a.out)
 
     ws = wb["DATA"]
@@ -164,6 +171,20 @@ def main():
         ws3.column_dimensions[get_column_letter(c)].width = 14
     ws3.column_dimensions["B"].width = 60; ws3.column_dimensions["N"].width = 60
 
+    ws4 = wb["SOURCES"]
+    ws4.freeze_panes = "B2"
+    for c in range(1, ws4.max_column + 1):
+        ws4.cell(1, c).fill = HDR; ws4.cell(1, c).font = FB
+        ws4.column_dimensions[get_column_letter(c)].width = 22
+    for r in range(2, ws4.max_row + 1):
+        for c in range(1, ws4.max_column + 1):
+            ws4.cell(r, c).alignment = Alignment(wrap_text=True, vertical="top")
+        url_col = [x.value for x in ws4[1]].index("url") + 1
+        u = ws4.cell(r, url_col).value
+        if u:
+            ws4.cell(r, url_col).hyperlink = u; ws4.cell(r, url_col).style = "Hyperlink"
+    n_doc = int((md["source_id"] != "").sum())
+
     rd = wb["README"]
     rd.delete_rows(1, rd.max_row)
     lines = [
@@ -173,6 +194,7 @@ def main():
         ("Hojas", None),
         ("DATA", "Series crudas tal como las publica la fuente. Mensuales cada mes; trimestrales solo en mar/jun/sep/dic. Amarillo = dato faltante dentro de la muestra de la serie (llenar)."),
         ("DEFLATORS", "IPC e IPP en niveles (crudos). La deflactación se hace en código, no aquí."),
+        ("SOURCES", "Una fila por cuadro de origen: institución, nombre del cuadro, link de descarga, frecuencia, cuántas series tiene el cuadro y cuántas usa el modelo, códigos, parser y fecha de última descarga."),
         ("METADATA", "Una fila por serie: fuente, unidad, frecuencia, deflactor, rezago de publicación, bloques DFM, incluida sí/no y motivo, primera/última observación, último archivo de actualización."),
         ("", None),
         ("Cómo actualizar", None),
@@ -185,6 +207,7 @@ def main():
     for c, f, d0, d1, n in log:
         lines.append((c, f"{f}: {d0} a {d1}, {n} valores nuevos o revisados"))
     lines.append(("Faltantes", f"{n_missing} celdas en amarillo en DATA (series incluidas)."))
+    lines.append(("Fuentes documentadas", f"{n_doc} de {len(codes)} series tienen fuente y link en SOURCES."))
     for i, (x, y) in enumerate(lines, 1):
         rd.cell(i, 1, x).font = FB if y is None or i == 1 else F
         if y is not None:
