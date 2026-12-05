@@ -18,7 +18,7 @@ else:                                   # format B: years in one row, 'Ene (r)' 
     first_data = hdr_row + 2
 rows = d.iloc[first_data:]
 num = rows.iloc[:, 1:].apply(pd.to_numeric, errors="coerce").notna().any(axis=1)
-clean = rows[0].astype(str).str.strip().str.replace(r"^\d+(\.\d+)*\s+", "", regex=True).str.replace(r"\s+", " ", regex=True)
+clean = rows[0].astype(str).str.strip().str.replace(r"^\d+(\.\d+)*\s+(?!d[ií]as\b)", "", regex=True).str.replace(r"\s+", " ", regex=True)
 SECTION_WORDS = {"Exportaciones", "Importaciones"}
 sections, cur = [], ""
 for txt, isnum in zip(clean, num):
