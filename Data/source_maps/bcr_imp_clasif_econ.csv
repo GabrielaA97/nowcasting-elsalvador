@@ -1,0 +1,16 @@
+code,source_label
+IMP_D_BN,No Duraderos
+IMP_D_BD,Duraderos
+IMP_D_IM,Industria Manufacturera
+IMP_D_BA,Agropecuario
+IMP_D_BC,Construcción
+IMP_D_BO,Otros
+IMP_D_BM,Industria Manufacturera.1
+IMP_D_BT,Transporte y Comunicación
+IMP_D_BCA,Agropecuario.1
+IMP_D_BCC,Construcción.1
+IMP_D_BIC,Comercio
+IMP_D_BCS,Servicios
+IMP_D_BE,"Electricidad, Agua y Servicios"
+IMP_D_BCB,Banca
+IMP_D_MA,MAQUILA
