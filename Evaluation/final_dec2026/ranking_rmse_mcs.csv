@@ -1,0 +1,11 @@
+Modelo,RMSE a/a Total 2020T1-,RMSE a/a Sin COVID 2021T3-,RMSE a/a Recientes 2024T3-,RMSE t/t total,MCS p Total 2020T1-,MCS p Sin COVID 2021T3-,MCS p Recientes 2024T3-
+AR (BIC),7.01,0.744,0.881,7.018,0.401,1.0,0.586
+Promedio histórico,4.748,0.744,0.881,5.124,0.454,1.0,0.586
+MIDAS,4.182,0.746,0.819,4.478,0.454,0.968,1.0
+Lasso (original),4.518,0.783,0.903,4.848,0.454,0.658,0.215
+Random Forest (original),4.708,0.791,0.941,5.076,0.454,0.658,0.044
+Ridge (nueva),3.838,0.816,0.973,3.963,0.454,0.566,0.586
+Lasso (nueva),4.546,0.831,0.887,4.873,0.454,0.282,0.225
+Ridge (original),3.726,0.835,0.998,3.852,1.0,0.628,0.586
+XGBoost (original),4.519,0.945,1.088,4.842,0.454,0.025,0.014
+Random walk,6.547,1.089,1.3,7.737,0.454,0.181,0.225
