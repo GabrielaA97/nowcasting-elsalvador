@@ -1,0 +1,8 @@
+code,source_label
+INGT_ISR,Impuesto sobre la renta neto (ISR)
+INGT_IVA,Impuesto al valor agregado neto (IVA)
+INGT_IMP,Importaciones (DAI)
+INGT_COP,Consumo de Productos
+INGT_FOV,Contribuciones Especiales (FOVIAL)
+INGT_TRP,Transferencia de Propiedades
+INGT_OTR,Otros*

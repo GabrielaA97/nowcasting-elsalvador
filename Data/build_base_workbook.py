@@ -88,12 +88,20 @@ def main():
     ap.add_argument("--meta", required=True)
     ap.add_argument("--selection", required=True)
     ap.add_argument("--deflmap", required=True)
+    ap.add_argument("--defl-update", nargs="*", default=[], help="NAME:PARSED.csv:column label, e.g. IPC:raw/_parsed_ipc.csv:Índice general")
     ap.add_argument("--update", nargs="*", default=[])
     ap.add_argument("--sources", default=None, help="sources.csv registry")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
     data, defl, info = read_baseline(a.baseline)
+    for spec in a.defl_update:
+        name, path, label = spec.split(":", 2)
+        new = pd.read_csv(path, index_col=0, parse_dates=True)[label].dropna()
+        new = new[new.index >= data.index.min()]
+        defl = defl.reindex(defl.index.union(new.index))
+        defl.loc[new.index, name] = new
+        print(f"deflator {name}: {new.index.min():%Y-%m} to {new.index.max():%Y-%m} from {path}")
     meta = pd.read_csv(a.meta).set_index("series")
     sel = pd.read_csv(a.selection).set_index("series")
     dmap = pd.read_csv(a.deflmap).set_index("series")["best"]
