@@ -1,0 +1,10 @@
+group,lasso,rf,ridge,xgb
+"Actividad (IVAE, IPI)",0.001,0.031,-0.04,-0.056
+"Dinero, crédito y tasas",0.0,-0.009,-0.217,0.023
+"Energía, transporte y construcción",0.0,0.019,-0.079,-0.104
+Estados Unidos,0.035,0.033,0.076,0.091
+Exportaciones,0.004,0.031,0.147,0.151
+Finanzas públicas,0.011,-0.021,-0.09,0.129
+Importaciones,-0.001,-0.024,0.246,0.042
+PIB sectorial (trimestral),0.0,0.024,0.066,0.215
+Remesas,0.0,0.001,0.007,-0.02

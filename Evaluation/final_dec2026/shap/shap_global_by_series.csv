@@ -1,0 +1,405 @@
+model,group,series,mean_abs_shap_pp
+lasso,"Actividad (IVAE, IPI)",IPI,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_AA,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_AF,0.008085240552009496
+lasso,"Actividad (IVAE, IPI)",IVAE_AG,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_AI,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_AP,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_CO,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_CT,0.0
+lasso,"Actividad (IVAE, IPI)",IVAE_IC,0.032128886408189616
+lasso,"Actividad (IVAE, IPI)",IVAE_TOT,0.08808646672809876
+lasso,"Dinero, crédito y tasas",CAG,0.0
+lasso,"Dinero, crédito y tasas",CCO,0.0
+lasso,"Dinero, crédito y tasas",CCON,0.0
+lasso,"Dinero, crédito y tasas",CCR,0.0
+lasso,"Dinero, crédito y tasas",CCV,0.0
+lasso,"Dinero, crédito y tasas",COPN,0.0
+lasso,"Dinero, crédito y tasas",COS,0.0
+lasso,"Dinero, crédito y tasas",CPI,0.0
+lasso,"Dinero, crédito y tasas",CTA,0.0
+lasso,"Dinero, crédito y tasas",CTC,0.0
+lasso,"Dinero, crédito y tasas",M3,0.0
+lasso,"Dinero, crédito y tasas",TIP_180,0.0
+lasso,"Dinero, crédito y tasas",TIP_30,0.0
+lasso,"Energía, transporte y construcción",CON_APA_CEM,0.0
+lasso,"Energía, transporte y construcción",CON_ENER,0.0
+lasso,"Energía, transporte y construcción",ENT_PAS,0.0
+lasso,"Energía, transporte y construcción",PRO_ENER,0.0
+lasso,"Energía, transporte y construcción",SAL_PAS,0.0
+lasso,"Energía, transporte y construcción",TRAN_CAR_AE,0.0
+lasso,"Energía, transporte y construcción",TRAN_CAR_MR,0.0
+lasso,Estados Unidos,EFFR_US,0.0
+lasso,Estados Unidos,IPI_US,0.021521643143738556
+lasso,Estados Unidos,IPM_US,0.1174347718981032
+lasso,Estados Unidos,MTB_6,0.0
+lasso,Estados Unidos,UNEM_US,0.0
+lasso,Estados Unidos,UNEM_US_LA,0.0
+lasso,Exportaciones,EXP_AC,0.0
+lasso,Exportaciones,EXP_AG,0.0
+lasso,Exportaciones,EXP_CM,0.0
+lasso,Exportaciones,EXP_CO,0.0
+lasso,Exportaciones,EXP_CP,0.0
+lasso,Exportaciones,EXP_IM,0.0
+lasso,Exportaciones,EXP_MC,0.0
+lasso,Exportaciones,EXP_MO,0.026072369185741122
+lasso,Exportaciones,EXP_MP,0.0
+lasso,Exportaciones,EXP_MT,0.0
+lasso,Exportaciones,EXP_SE,0.0
+lasso,Finanzas públicas,GIP,0.0
+lasso,Finanzas públicas,GPC,0.0
+lasso,Finanzas públicas,INGC_NOT,0.0
+lasso,Finanzas públicas,INGC_SEM,0.0
+lasso,Finanzas públicas,INGT_COP,0.0
+lasso,Finanzas públicas,INGT_FOV,0.0
+lasso,Finanzas públicas,INGT_IMP,0.0
+lasso,Finanzas públicas,INGT_ISR,0.0
+lasso,Finanzas públicas,INGT_IVA,0.0259189988156175
+lasso,Finanzas públicas,INGT_OTR,0.0
+lasso,Finanzas públicas,INGT_TRP,0.0
+lasso,Importaciones,IMP_AG,0.0
+lasso,Importaciones,IMP_CM,0.0
+lasso,Importaciones,IMP_CP,0.0015931625431186832
+lasso,Importaciones,IMP_D_BA,0.0
+lasso,Importaciones,IMP_D_BC,0.0
+lasso,Importaciones,IMP_D_BCA,0.0
+lasso,Importaciones,IMP_D_BCC,0.0
+lasso,Importaciones,IMP_D_BCS,0.0
+lasso,Importaciones,IMP_D_BD,0.0
+lasso,Importaciones,IMP_D_BE,0.0
+lasso,Importaciones,IMP_D_BIC,0.0
+lasso,Importaciones,IMP_D_BM,0.0
+lasso,Importaciones,IMP_D_BN,0.0
+lasso,Importaciones,IMP_D_BO,0.0
+lasso,Importaciones,IMP_D_BT,0.0
+lasso,Importaciones,IMP_D_IM,0.0
+lasso,Importaciones,IMP_D_MA,0.0
+lasso,Importaciones,IMP_IM,0.0
+lasso,Importaciones,IMP_MC,0.0
+lasso,Importaciones,IMP_MO,0.0
+lasso,Importaciones,IMP_MP,0.0
+lasso,Importaciones,IMP_MT,0.0
+lasso,Importaciones,IMP_SE,0.0
+lasso,PIB sectorial (trimestral),GDP_AA,0.0
+lasso,PIB sectorial (trimestral),GDP_AE,0.09389518628287508
+lasso,PIB sectorial (trimestral),GDP_AG,0.0
+lasso,PIB sectorial (trimestral),GDP_AI,0.0
+lasso,PIB sectorial (trimestral),GDP_AP,0.0518752636666628
+lasso,PIB sectorial (trimestral),GDP_AS,0.030845249412272128
+lasso,PIB sectorial (trimestral),GDP_CO,0.22064472850541542
+lasso,PIB sectorial (trimestral),GDP_CP,0.3093962881763576
+lasso,PIB sectorial (trimestral),GDP_EG,0.0
+lasso,PIB sectorial (trimestral),GDP_EM,0.03940886116509771
+lasso,PIB sectorial (trimestral),GDP_EN,0.0
+lasso,PIB sectorial (trimestral),GDP_FS,0.006229616574577312
+lasso,PIB sectorial (trimestral),GDP_IC,0.007173155164662594
+lasso,PIB sectorial (trimestral),GDP_IN,0.35494363242043664
+lasso,PIB sectorial (trimestral),GDP_OA,0.08164336507189907
+lasso,PIB sectorial (trimestral),GDP_PD,0.0
+lasso,PIB sectorial (trimestral),GDP_SA,0.0
+lasso,PIB sectorial (trimestral),GDP_SH,0.01057710304992489
+lasso,PIB sectorial (trimestral),GDP_TA,0.23654270994121185
+lasso,Remesas,REM,0.0
+rf,"Actividad (IVAE, IPI)",IPI,0.036739079167558475
+rf,"Actividad (IVAE, IPI)",IVAE_AA,0.00615185257499866
+rf,"Actividad (IVAE, IPI)",IVAE_AF,0.013566215035618393
+rf,"Actividad (IVAE, IPI)",IVAE_AG,0.015259476267725421
+rf,"Actividad (IVAE, IPI)",IVAE_AI,0.0240874953507773
+rf,"Actividad (IVAE, IPI)",IVAE_AP,0.02754495322045189
+rf,"Actividad (IVAE, IPI)",IVAE_CO,0.024759456600311577
+rf,"Actividad (IVAE, IPI)",IVAE_CT,0.030388593456087534
+rf,"Actividad (IVAE, IPI)",IVAE_IC,0.016133917390004963
+rf,"Actividad (IVAE, IPI)",IVAE_TOT,0.054799697874892556
+rf,"Dinero, crédito y tasas",CAG,0.011287716985677763
+rf,"Dinero, crédito y tasas",CCO,0.007221187280409102
+rf,"Dinero, crédito y tasas",CCON,0.008475481727714809
+rf,"Dinero, crédito y tasas",CCR,0.018999113703987307
+rf,"Dinero, crédito y tasas",CCV,0.0104292080165144
+rf,"Dinero, crédito y tasas",COPN,0.0060200886529871815
+rf,"Dinero, crédito y tasas",COS,0.007222278877820273
+rf,"Dinero, crédito y tasas",CPI,0.005117343445869418
+rf,"Dinero, crédito y tasas",CTA,0.009674294009180606
+rf,"Dinero, crédito y tasas",CTC,0.007628449621036993
+rf,"Dinero, crédito y tasas",M3,0.007675389086747478
+rf,"Dinero, crédito y tasas",TIP_180,0.0037392115543181644
+rf,"Dinero, crédito y tasas",TIP_30,0.0191719001371003
+rf,"Energía, transporte y construcción",CON_APA_CEM,0.008026869002586541
+rf,"Energía, transporte y construcción",CON_ENER,0.008928427563256755
+rf,"Energía, transporte y construcción",ENT_PAS,0.02558150378303327
+rf,"Energía, transporte y construcción",PRO_ENER,0.004122373185119892
+rf,"Energía, transporte y construcción",SAL_PAS,0.014374589675420551
+rf,"Energía, transporte y construcción",TRAN_CAR_AE,0.03463979683433594
+rf,"Energía, transporte y construcción",TRAN_CAR_MR,0.011154082896910708
+rf,Estados Unidos,EFFR_US,0.00579526523152507
+rf,Estados Unidos,IPI_US,0.034555079730659057
+rf,Estados Unidos,IPM_US,0.02435149981056172
+rf,Estados Unidos,MTB_6,0.007109665120917067
+rf,Estados Unidos,UNEM_US,0.025782488683964044
+rf,Estados Unidos,UNEM_US_LA,0.01438336006074057
+rf,Exportaciones,EXP_AC,0.01075004718496028
+rf,Exportaciones,EXP_AG,0.005602942954129567
+rf,Exportaciones,EXP_CM,0.0153284371666857
+rf,Exportaciones,EXP_CO,0.005315983205978264
+rf,Exportaciones,EXP_CP,0.020348102350098415
+rf,Exportaciones,EXP_IM,0.0210548155712057
+rf,Exportaciones,EXP_MC,0.003822301798309297
+rf,Exportaciones,EXP_MO,0.02497382296525006
+rf,Exportaciones,EXP_MP,0.014487753064517148
+rf,Exportaciones,EXP_MT,0.011931379432121506
+rf,Exportaciones,EXP_SE,0.01473531943705702
+rf,Finanzas públicas,GIP,0.018402996654127004
+rf,Finanzas públicas,GPC,0.00828145746937382
+rf,Finanzas públicas,INGC_NOT,0.0091473828880369
+rf,Finanzas públicas,INGC_SEM,0.012340648156802421
+rf,Finanzas públicas,INGT_COP,0.012443146688061202
+rf,Finanzas públicas,INGT_FOV,0.008129635340239938
+rf,Finanzas públicas,INGT_IMP,0.0201753364443846
+rf,Finanzas públicas,INGT_ISR,0.015867406284912584
+rf,Finanzas públicas,INGT_IVA,0.018852155334084658
+rf,Finanzas públicas,INGT_OTR,0.0187543523382639
+rf,Finanzas públicas,INGT_TRP,0.025145681490623375
+rf,Importaciones,IMP_AG,0.006579845443447524
+rf,Importaciones,IMP_CM,0.017600385816321534
+rf,Importaciones,IMP_CP,0.009102940974378752
+rf,Importaciones,IMP_D_BA,0.004046749855203843
+rf,Importaciones,IMP_D_BC,0.005494680303788933
+rf,Importaciones,IMP_D_BCA,0.007261098485079874
+rf,Importaciones,IMP_D_BCC,0.010361974603234417
+rf,Importaciones,IMP_D_BCS,0.009563840036008592
+rf,Importaciones,IMP_D_BD,0.019171046556695066
+rf,Importaciones,IMP_D_BE,0.032129217065377615
+rf,Importaciones,IMP_D_BIC,0.00939537276081491
+rf,Importaciones,IMP_D_BM,0.00810345508779424
+rf,Importaciones,IMP_D_BN,0.006561158221520478
+rf,Importaciones,IMP_D_BO,0.027134938301084738
+rf,Importaciones,IMP_D_BT,0.008279437448732071
+rf,Importaciones,IMP_D_IM,0.005971521782848281
+rf,Importaciones,IMP_D_MA,0.009879741867616362
+rf,Importaciones,IMP_IM,0.005314612199302416
+rf,Importaciones,IMP_MC,0.012114045465791857
+rf,Importaciones,IMP_MO,0.03237565304134627
+rf,Importaciones,IMP_MP,0.020155602646489357
+rf,Importaciones,IMP_MT,0.00973388300315673
+rf,Importaciones,IMP_SE,0.00894172756211277
+rf,PIB sectorial (trimestral),GDP_AA,0.009464240868319639
+rf,PIB sectorial (trimestral),GDP_AE,0.02528212455290501
+rf,PIB sectorial (trimestral),GDP_AG,0.010956737603442731
+rf,PIB sectorial (trimestral),GDP_AI,0.00833170200200033
+rf,PIB sectorial (trimestral),GDP_AP,0.009699548650610202
+rf,PIB sectorial (trimestral),GDP_AS,0.00913272490516953
+rf,PIB sectorial (trimestral),GDP_CO,0.03232516510165229
+rf,PIB sectorial (trimestral),GDP_CP,0.05685452358005737
+rf,PIB sectorial (trimestral),GDP_EG,0.00815732463557532
+rf,PIB sectorial (trimestral),GDP_EM,0.015684159179701184
+rf,PIB sectorial (trimestral),GDP_EN,0.02616827997985939
+rf,PIB sectorial (trimestral),GDP_FS,0.015956457651349565
+rf,PIB sectorial (trimestral),GDP_IC,0.0305158928674572
+rf,PIB sectorial (trimestral),GDP_IN,0.035497679002882435
+rf,PIB sectorial (trimestral),GDP_OA,0.010356073851794016
+rf,PIB sectorial (trimestral),GDP_PD,0.00194515292075377
+rf,PIB sectorial (trimestral),GDP_SA,0.0047533310701207716
+rf,PIB sectorial (trimestral),GDP_SH,0.020305730531590266
+rf,PIB sectorial (trimestral),GDP_TA,0.02014984910030871
+rf,Remesas,REM,0.008458459641349919
+ridge,"Actividad (IVAE, IPI)",IPI,0.15665111377391064
+ridge,"Actividad (IVAE, IPI)",IVAE_AA,0.07921191757596309
+ridge,"Actividad (IVAE, IPI)",IVAE_AF,0.032625683863096
+ridge,"Actividad (IVAE, IPI)",IVAE_AG,0.07146607157009835
+ridge,"Actividad (IVAE, IPI)",IVAE_AI,0.019137543132247133
+ridge,"Actividad (IVAE, IPI)",IVAE_AP,0.06913171456398153
+ridge,"Actividad (IVAE, IPI)",IVAE_CO,0.0987996464691537
+ridge,"Actividad (IVAE, IPI)",IVAE_CT,0.12455714553196662
+ridge,"Actividad (IVAE, IPI)",IVAE_IC,0.09367650962437746
+ridge,"Actividad (IVAE, IPI)",IVAE_TOT,0.18073533995443775
+ridge,"Dinero, crédito y tasas",CAG,0.10628716868672841
+ridge,"Dinero, crédito y tasas",CCO,0.030016149187333117
+ridge,"Dinero, crédito y tasas",CCON,0.05244578200238102
+ridge,"Dinero, crédito y tasas",CCR,0.07367523736807365
+ridge,"Dinero, crédito y tasas",CCV,0.036656789441976007
+ridge,"Dinero, crédito y tasas",COPN,0.039579006409311446
+ridge,"Dinero, crédito y tasas",COS,0.05812783269830125
+ridge,"Dinero, crédito y tasas",CPI,0.06361937303212294
+ridge,"Dinero, crédito y tasas",CTA,0.0408584283271919
+ridge,"Dinero, crédito y tasas",CTC,0.0875030784047022
+ridge,"Dinero, crédito y tasas",M3,0.05314571041745415
+ridge,"Dinero, crédito y tasas",TIP_180,0.04819733578248895
+ridge,"Dinero, crédito y tasas",TIP_30,0.0776770714231346
+ridge,"Energía, transporte y construcción",CON_APA_CEM,0.10255999804424333
+ridge,"Energía, transporte y construcción",CON_ENER,0.058994399023856975
+ridge,"Energía, transporte y construcción",ENT_PAS,0.09037786940477868
+ridge,"Energía, transporte y construcción",PRO_ENER,0.07383267290234255
+ridge,"Energía, transporte y construcción",SAL_PAS,0.09205051952961253
+ridge,"Energía, transporte y construcción",TRAN_CAR_AE,0.14786951399566012
+ridge,"Energía, transporte y construcción",TRAN_CAR_MR,0.07621818035417735
+ridge,Estados Unidos,EFFR_US,0.060197260595043725
+ridge,Estados Unidos,IPI_US,0.09597604988074929
+ridge,Estados Unidos,IPM_US,0.09202790701668787
+ridge,Estados Unidos,MTB_6,0.0471632977286029
+ridge,Estados Unidos,UNEM_US,0.08450789532490519
+ridge,Estados Unidos,UNEM_US_LA,0.08087636385202276
+ridge,Exportaciones,EXP_AC,0.027868840508288643
+ridge,Exportaciones,EXP_AG,0.06142119445783209
+ridge,Exportaciones,EXP_CM,0.049608946174239
+ridge,Exportaciones,EXP_CO,0.08656588637642901
+ridge,Exportaciones,EXP_CP,0.1058845716684004
+ridge,Exportaciones,EXP_IM,0.08475628846079877
+ridge,Exportaciones,EXP_MC,0.05708852421677165
+ridge,Exportaciones,EXP_MO,0.08045112499197282
+ridge,Exportaciones,EXP_MP,0.1144085431089021
+ridge,Exportaciones,EXP_MT,0.11170120228110457
+ridge,Exportaciones,EXP_SE,0.08659572511635485
+ridge,Finanzas públicas,GIP,0.0647023647133374
+ridge,Finanzas públicas,GPC,0.08541390664798781
+ridge,Finanzas públicas,INGC_NOT,0.020795923131690874
+ridge,Finanzas públicas,INGC_SEM,0.04075268381332009
+ridge,Finanzas públicas,INGT_COP,0.06643514533597353
+ridge,Finanzas públicas,INGT_FOV,0.07407433438701289
+ridge,Finanzas públicas,INGT_IMP,0.07518156024987133
+ridge,Finanzas públicas,INGT_ISR,0.07678954026131253
+ridge,Finanzas públicas,INGT_IVA,0.09445437969766328
+ridge,Finanzas públicas,INGT_OTR,0.04767642394043229
+ridge,Finanzas públicas,INGT_TRP,0.0832847674488834
+ridge,Importaciones,IMP_AG,0.12646076122972855
+ridge,Importaciones,IMP_CM,0.09709622741715115
+ridge,Importaciones,IMP_CP,0.08351527457659907
+ridge,Importaciones,IMP_D_BA,0.07728098585791035
+ridge,Importaciones,IMP_D_BC,0.11138480828981118
+ridge,Importaciones,IMP_D_BCA,0.05248015094120633
+ridge,Importaciones,IMP_D_BCC,0.07905025690833244
+ridge,Importaciones,IMP_D_BCS,0.0713472860134553
+ridge,Importaciones,IMP_D_BD,0.08952687052883601
+ridge,Importaciones,IMP_D_BE,0.052884567016866765
+ridge,Importaciones,IMP_D_BIC,0.08555898095026346
+ridge,Importaciones,IMP_D_BM,0.07582591664303441
+ridge,Importaciones,IMP_D_BN,0.052194463236749956
+ridge,Importaciones,IMP_D_BO,0.05667540329665027
+ridge,Importaciones,IMP_D_BT,0.09087503594256871
+ridge,Importaciones,IMP_D_IM,0.059839089855360246
+ridge,Importaciones,IMP_D_MA,0.06488800527245063
+ridge,Importaciones,IMP_IM,0.06487927620093431
+ridge,Importaciones,IMP_MC,0.06375152467732878
+ridge,Importaciones,IMP_MO,0.06807609073186632
+ridge,Importaciones,IMP_MP,0.07058991757014593
+ridge,Importaciones,IMP_MT,0.12953524864217622
+ridge,Importaciones,IMP_SE,0.054373220164916275
+ridge,PIB sectorial (trimestral),GDP_AA,0.023763833944068738
+ridge,PIB sectorial (trimestral),GDP_AE,0.054075475492646796
+ridge,PIB sectorial (trimestral),GDP_AG,0.05534710640551883
+ridge,PIB sectorial (trimestral),GDP_AI,0.02342391181879902
+ridge,PIB sectorial (trimestral),GDP_AP,0.05832062217039807
+ridge,PIB sectorial (trimestral),GDP_AS,0.04969901848681771
+ridge,PIB sectorial (trimestral),GDP_CO,0.0916551412280297
+ridge,PIB sectorial (trimestral),GDP_CP,0.06638963927612956
+ridge,PIB sectorial (trimestral),GDP_EG,0.02203283514138859
+ridge,PIB sectorial (trimestral),GDP_EM,0.05794197515656941
+ridge,PIB sectorial (trimestral),GDP_EN,0.03678577544944798
+ridge,PIB sectorial (trimestral),GDP_FS,0.040677764325827925
+ridge,PIB sectorial (trimestral),GDP_IC,0.066867355526299
+ridge,PIB sectorial (trimestral),GDP_IN,0.047806195027301754
+ridge,PIB sectorial (trimestral),GDP_OA,0.048557462261253626
+ridge,PIB sectorial (trimestral),GDP_PD,0.03180523570472912
+ridge,PIB sectorial (trimestral),GDP_SA,0.04242973249338729
+ridge,PIB sectorial (trimestral),GDP_SH,0.05780050227397082
+ridge,PIB sectorial (trimestral),GDP_TA,0.10510910769114262
+ridge,Remesas,REM,0.07656274534003417
+xgb,"Actividad (IVAE, IPI)",IPI,0.168805830180645
+xgb,"Actividad (IVAE, IPI)",IVAE_AA,0.04401814134325832
+xgb,"Actividad (IVAE, IPI)",IVAE_AF,0.008852606755681336
+xgb,"Actividad (IVAE, IPI)",IVAE_AG,0.033865787088871
+xgb,"Actividad (IVAE, IPI)",IVAE_AI,0.06789806857705116
+xgb,"Actividad (IVAE, IPI)",IVAE_AP,0.07110089529305696
+xgb,"Actividad (IVAE, IPI)",IVAE_CO,0.03420509025454521
+xgb,"Actividad (IVAE, IPI)",IVAE_CT,0.0814650496467948
+xgb,"Actividad (IVAE, IPI)",IVAE_IC,0.011333258007653058
+xgb,"Actividad (IVAE, IPI)",IVAE_TOT,0.06352717417757958
+xgb,"Dinero, crédito y tasas",CAG,0.004779857117682695
+xgb,"Dinero, crédito y tasas",CCO,0.010786045109853148
+xgb,"Dinero, crédito y tasas",CCON,0.0007436611922457814
+xgb,"Dinero, crédito y tasas",CCR,0.06007789634168148
+xgb,"Dinero, crédito y tasas",CCV,0.0
+xgb,"Dinero, crédito y tasas",COPN,0.005211310111917555
+xgb,"Dinero, crédito y tasas",COS,0.013536604354158044
+xgb,"Dinero, crédito y tasas",CPI,0.003834032453596592
+xgb,"Dinero, crédito y tasas",CTA,0.001061504241079092
+xgb,"Dinero, crédito y tasas",CTC,0.0
+xgb,"Dinero, crédito y tasas",M3,0.0030153734260238707
+xgb,"Dinero, crédito y tasas",TIP_180,0.03724304703064263
+xgb,"Dinero, crédito y tasas",TIP_30,0.09093974996358156
+xgb,"Energía, transporte y construcción",CON_APA_CEM,0.01845679327379912
+xgb,"Energía, transporte y construcción",CON_ENER,0.0
+xgb,"Energía, transporte y construcción",ENT_PAS,0.20657069701701403
+xgb,"Energía, transporte y construcción",PRO_ENER,0.0028525477973744273
+xgb,"Energía, transporte y construcción",SAL_PAS,0.047718241112306714
+xgb,"Energía, transporte y construcción",TRAN_CAR_AE,0.03389040636830032
+xgb,"Energía, transporte y construcción",TRAN_CAR_MR,0.006741568096913397
+xgb,Estados Unidos,EFFR_US,0.0
+xgb,Estados Unidos,IPI_US,0.09614516678266227
+xgb,Estados Unidos,IPM_US,0.0914096087217331
+xgb,Estados Unidos,MTB_6,0.008656831574626267
+xgb,Estados Unidos,UNEM_US,0.09084223792888224
+xgb,Estados Unidos,UNEM_US_LA,0.07775714620947838
+xgb,Exportaciones,EXP_AC,0.0
+xgb,Exportaciones,EXP_AG,0.124348608776927
+xgb,Exportaciones,EXP_CM,0.014764750376343727
+xgb,Exportaciones,EXP_CO,0.014946507464628667
+xgb,Exportaciones,EXP_CP,0.049006951972842216
+xgb,Exportaciones,EXP_IM,0.025303418282419443
+xgb,Exportaciones,EXP_MC,0.006702553131617606
+xgb,Exportaciones,EXP_MO,0.06916522537358105
+xgb,Exportaciones,EXP_MP,0.0
+xgb,Exportaciones,EXP_MT,0.07965504750609398
+xgb,Exportaciones,EXP_SE,0.015291132032871246
+xgb,Finanzas públicas,GIP,0.08636918431147933
+xgb,Finanzas públicas,GPC,0.01752471923828125
+xgb,Finanzas públicas,INGC_NOT,0.05090860737254843
+xgb,Finanzas públicas,INGC_SEM,0.05728708766400814
+xgb,Finanzas públicas,INGT_COP,0.10428536683320999
+xgb,Finanzas públicas,INGT_FOV,0.022374343359842896
+xgb,Finanzas públicas,INGT_IMP,0.014946560375392437
+xgb,Finanzas públicas,INGT_ISR,0.013271667412482202
+xgb,Finanzas públicas,INGT_IVA,0.02361173531971872
+xgb,Finanzas públicas,INGT_OTR,0.08144338522106409
+xgb,Finanzas públicas,INGT_TRP,0.008569065714254975
+xgb,Importaciones,IMP_AG,0.025337604572996497
+xgb,Importaciones,IMP_CM,0.08894491661339998
+xgb,Importaciones,IMP_CP,0.006261424161493778
+xgb,Importaciones,IMP_D_BA,0.00453743856633082
+xgb,Importaciones,IMP_D_BC,0.02737473393790424
+xgb,Importaciones,IMP_D_BCA,0.0014787943800911307
+xgb,Importaciones,IMP_D_BCC,0.052388597279787064
+xgb,Importaciones,IMP_D_BCS,0.028553728596307337
+xgb,Importaciones,IMP_D_BD,0.05062163044931367
+xgb,Importaciones,IMP_D_BE,0.01975700631737709
+xgb,Importaciones,IMP_D_BIC,0.06931573338806629
+xgb,Importaciones,IMP_D_BM,0.08298448118148372
+xgb,Importaciones,IMP_D_BN,0.08949647843837738
+xgb,Importaciones,IMP_D_BO,0.016543198376893997
+xgb,Importaciones,IMP_D_BT,0.02446697186678648
+xgb,Importaciones,IMP_D_IM,0.02418536471668631
+xgb,Importaciones,IMP_D_MA,0.03409653250128031
+xgb,Importaciones,IMP_IM,0.0
+xgb,Importaciones,IMP_MC,0.008536548120900989
+xgb,Importaciones,IMP_MO,0.13202105811797082
+xgb,Importaciones,IMP_MP,0.1279058544896543
+xgb,Importaciones,IMP_MT,0.03495304344687611
+xgb,Importaciones,IMP_SE,0.007694498170167208
+xgb,PIB sectorial (trimestral),GDP_AA,0.0
+xgb,PIB sectorial (trimestral),GDP_AE,0.036585095804184675
+xgb,PIB sectorial (trimestral),GDP_AG,0.029896050691604614
+xgb,PIB sectorial (trimestral),GDP_AI,0.007023393176496029
+xgb,PIB sectorial (trimestral),GDP_AP,0.0020806025713682175
+xgb,PIB sectorial (trimestral),GDP_AS,0.10821502446196973
+xgb,PIB sectorial (trimestral),GDP_CO,0.11405188962817192
+xgb,PIB sectorial (trimestral),GDP_CP,0.20835064351558685
+xgb,PIB sectorial (trimestral),GDP_EG,0.012054337188601494
+xgb,PIB sectorial (trimestral),GDP_EM,0.03631908819079399
+xgb,PIB sectorial (trimestral),GDP_EN,0.0140627296641469
+xgb,PIB sectorial (trimestral),GDP_FS,0.1840421576052904
+xgb,PIB sectorial (trimestral),GDP_IC,0.06535129249095917
+xgb,PIB sectorial (trimestral),GDP_IN,0.18717885832302272
+xgb,PIB sectorial (trimestral),GDP_OA,0.06877455674111843
+xgb,PIB sectorial (trimestral),GDP_PD,0.002562754205428064
+xgb,PIB sectorial (trimestral),GDP_SA,0.02091035433113575
+xgb,PIB sectorial (trimestral),GDP_SH,0.06797551736235619
+xgb,PIB sectorial (trimestral),GDP_TA,0.11578676663339138
+xgb,Remesas,REM,0.03530585486441851

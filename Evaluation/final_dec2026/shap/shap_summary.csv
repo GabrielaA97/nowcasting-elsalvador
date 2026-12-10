@@ -1,0 +1,5 @@
+model,base_value_pp,nowcast_pp,sum_shap_pp,params
+ridge,0.6720452644307676,0.7891815972785784,0.11713633284781129,{'alpha': np.float64(1e-06)}
+lasso,0.6720452644307672,0.7218705672534236,0.04982530282265625,{'alpha': np.float64(0.0017012542798525892)}
+rf,0.671074721024504,0.7562905582113836,0.0852158371868791,"{'n_estimators': 500, 'max_depth': 5, 'min_samples_leaf': 5, 'max_features': 'sqrt'}"
+xgb,0.6926262751221657,1.1638304218649864,0.4712037742137909,"{'max_depth': 3, 'n_estimators': 150, 'learning_rate': 0.1, 'reg_lambda': 1.0}"
