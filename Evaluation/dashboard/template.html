@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Salvador GDP Nowcast — Model Comparison</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --page:#f9f9f9; --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10); --wash:rgba(11,11,11,0.05);
+  --band90:rgba(37,125,224,0.14); --band68:rgba(37,125,224,0.30);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+  --good:#006c10;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface-1:#191919; --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10); --wash:rgba(255,255,255,0.06);
+    --band90:rgba(51,140,237,0.18); --band68:rgba(51,140,237,0.38);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+    --good:#53c556;
+  }
+}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface-1:#191919; --text-primary:#efefef; --text-secondary:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10); --wash:rgba(255,255,255,0.06);
+  --band90:rgba(51,140,237,0.18); --band68:rgba(51,140,237,0.38);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  --good:#53c556;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+.viz-root{background:var(--page);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.45;min-height:100vh;padding:24px}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 4px;font-weight:650;letter-spacing:-0.01em}
+.sub{color:var(--text-secondary);margin:0;max-width:820px}
+.btn{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:16px;position:sticky;top:8px;z-index:5}
+.flabel{color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--text-primary);padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 8px;cursor:pointer;user-select:none;background:transparent;font:inherit;color:var(--text-secondary)}
+.chip[aria-pressed="true"]{color:var(--text-primary);background:var(--wash)}
+.chip svg{flex:none}
+.chip[aria-pressed="false"] svg{opacity:.35}
+.mini{font:inherit;font-size:12px;border:0;background:none;color:var(--text-secondary);cursor:pointer;text-decoration:underline;padding:2px 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi .k{color:var(--text-secondary);font-size:12px}
+.kpi .v{font-size:30px;font-weight:650;margin:2px 0}
+.kpi .n{color:var(--text-secondary);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}
+@media (max-width:900px){.c7,.c5,.c6{grid-column:span 12}}
+.card h2{font-size:15px;margin:0;font-weight:650}
+.card .cap{color:var(--text-secondary);font-size:12.5px;margin:2px 0 10px}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cv{position:relative;height:340px}
+.cv.tall{height:400px}
+select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;color:var(--text-secondary);font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600;cursor:pointer;user-select:none;font-size:12px}
+td{font-variant-numeric:tabular-nums}
+tr.best td{font-weight:650}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:4px;padding:0 4px;margin-left:6px;color:var(--text-secondary)}
+.toplist{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}
+.toplist li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--grid)}
+.toplist .nm{color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toplist b{font-variant-numeric:tabular-nums}
+.notes{color:var(--text-secondary);font-size:12.5px;margin-top:16px}
+.notes p{margin:6px 0}
+.tblwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+<header>
+  <div>
+    <h1>El Salvador GDP Nowcast — Model Comparison</h1>
+    <p class="sub">Pseudo out-of-sample evaluation 2020Q1–2026Q2 and real-time nowcast for 2026Q3. Year-on-year growth of seasonally adjusted real GDP (%). 102 indicators (BCR, FRED); publication lags follow the BCR release calendar. Data vintage <span id="vintage"></span>.</p>
+  </div>
+  <button class="btn" id="theme" type="button" aria-label="Toggle light/dark theme">◐ Theme</button>
+</header>
+
+<div class="filters" role="region" aria-label="Filters">
+  <div><span class="flabel">Evaluation window</span>
+    <div class="seg" id="period">
+      <button type="button" data-p="total" aria-pressed="false">Total 2020Q1–</button>
+      <button type="button" data-p="excovid" aria-pressed="true">Ex-COVID 2021Q3–</button>
+      <button type="button" data-p="recent" aria-pressed="false">Recent 2024Q3–</button>
+    </div>
+  </div>
+  <div style="flex:1;min-width:300px">
+    <span class="flabel">Models</span>
+    <button class="mini" id="selAll" type="button">all</button><button class="mini" id="selNone" type="button">none</button><button class="mini" id="selBest" type="button">best 4</button>
+    <div class="chips" id="chips" style="margin-top:6px"></div>
+  </div>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <section class="card c12">
+    <div class="chead"><div><h2>Nowcasts vs. actual GDP growth</h2>
+      <p class="cap">Vintage-0 nowcast (end of the reference quarter) for each model. The shaded column is the real-time nowcast for 2026Q3; GDP is released on Dec 23, 2026.</p></div></div>
+    <div class="legend" id="lgLine"></div>
+    <div class="cv tall"><canvas id="cLine" role="img" aria-label="Line chart of nowcasts and actual GDP growth"></canvas></div>
+  </section>
+
+  <section class="card c6">
+    <div class="chead"><div><h2>Forecast accuracy</h2><p class="cap" id="accCap"></p></div>
+      <div class="seg" id="metric"><button type="button" data-m="rmse" aria-pressed="true">RMSE</button><button type="button" data-m="mae" aria-pressed="false">MAE</button><button type="button" data-m="crps" aria-pressed="false">CRPS</button></div></div>
+    <div class="cv"><canvas id="cAcc" role="img" aria-label="Bar chart of forecast accuracy by model"></canvas></div>
+  </section>
+
+  <section class="card c6">
+    <div class="chead"><div><h2>Density nowcast</h2><p class="cap">Gaussian density: nowcast ± the model’s own past out-of-sample errors (ex-COVID, no look-ahead). Bands: 68% and 90%.</p></div>
+      <select id="densModel" aria-label="Model for density chart"></select></div>
+    <div class="legend" id="lgDens"></div>
+    <div class="cv"><canvas id="cDens" role="img" aria-label="Fan chart of density nowcast"></canvas></div>
+  </section>
+
+  <section class="card c6">
+    <div class="chead"><div><h2>Comparison with IMF NowHub</h2><p class="cap">Same quarters, vs. official published y/y growth. NowHub aggregates indicators to quarterly frequency and uses no BCR data.</p></div></div>
+    <div class="legend" id="lgNH"></div>
+    <div class="cv"><canvas id="cNH" role="img" aria-label="Comparison with IMF NowHub"></canvas></div>
+    <div class="tblwrap"><table id="tNH"></table></div>
+  </section>
+
+  <section class="card c6">
+    <div class="chead"><div><h2>What drives the nowcast (SHAP)</h2><p class="cap" id="shapCap"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="shapModel" aria-label="Model for SHAP"></select>
+      <div class="seg" id="shapKind"><button type="button" data-k="global" aria-pressed="true">Overall</button><button type="button" data-k="current" aria-pressed="false">2026Q3</button></div></div></div>
+    <div class="cv" style="height:300px"><canvas id="cShap" role="img" aria-label="SHAP contributions by indicator group"></canvas></div>
+    <ul class="toplist" id="shapTop"></ul>
+  </section>
+
+  <section class="card c12">
+    <div class="chead"><div><h2>Summary table</h2><p class="cap">Click a column header to sort. MCS: p-value of the 90% Model Confidence Set (Hansen, Lunde & Nason, 2011) for the selected window; models with p &lt; 0.10 are excluded from the set. Coverage: share of quarters where the official value falls inside the interval (2022Q3–2026Q2).</p></div></div>
+    <div class="tblwrap"><table id="tSum"></table></div>
+  </section>
+</div>
+
+<div class="notes">
+  <p><b>Methods.</b> Expanding window from 2005Q1; vintages simulate the ragged edge with each indicator’s publication lag. Y/y nowcasts chain each model’s q/q nowcast with the three previously published q/q rates of the SA GDP index. RMSE/MAE in percentage points of y/y growth. CRPS for a Gaussian density (Gneiting & Raftery, 2007), sample 2022Q3–2026Q2 (needs ≥4 non-COVID past errors). The DFM is being re-estimated and will be added.</p>
+  <p><b>Caveat.</b> Evaluation uses the latest data vintage (pseudo real time); NowHub figures were produced in real time. Only four overlapping quarters: differences are indicative, not statistically significant.</p>
+</div>
+</div>
+</div>
+
+<script>/*CHARTJS*/</script>
+<script>
+const DATA = /*DATA*/;
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+$('#vintage').textContent = DATA.generated;
+
+// ---- model registry: fixed color per family (never by rank), dash = variant
+const FAMILY = {"MIDAS":"--s1","Lasso":"--s2","Ridge":"--s3","Random Forest":"--s4","XGBoost":"--s5","AR (BIC)":"--s6","Historical mean":"--s6","Random walk":"--s7","DFM":"--s8"};
+const fam = m => Object.keys(FAMILY).find(f => m.startsWith(f)) || "MIDAS";
+const dashOf = m => (m.includes("TSCV") ? [6,4] : m === "Historical mean" ? [2,3] : []);
+const MODELS = Object.keys(DATA.models).sort((a,b) => Object.keys(FAMILY).indexOf(fam(a)) - Object.keys(FAMILY).indexOf(fam(b)) || a.localeCompare(b));
+const colorOf = m => css(FAMILY[fam(m)]);
+const Q = DATA.quarters, ACT = DATA.actual;
+const PSTART = {total:"2020Q1", excovid:"2021Q3", recent:"2024Q3"};
+const CRPS_START = "2022Q3";
+const LAST_ACTUAL = Q[ACT.map(v => v !== null).lastIndexOf(true)];
+const NOW_Q = Q[Q.length-1];
+
+const state = {period:"excovid", metric:"rmse", selected:new Set(["MIDAS","AR (BIC)","Lasso (holdout)","XGBoost (holdout)","Random walk"]), densModel:"MIDAS", shapModel:"lasso", shapKind:"global"};
+
+// ---- stats
+const qi = q => Q.indexOf(q);
+function errs(m, start){
+  const s = qi(start), e = qi(LAST_ACTUAL), out = [];
+  for (let i=s;i<=e;i++){ const f = DATA.models[m].yoy[i], a = ACT[i]; if (f!==null && a!==null) out.push(f-a); }
+  return out;
+}
+const rmse = x => Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);
+const mae = x => x.reduce((s,v)=>s+Math.abs(v),0)/x.length;
+function crpsMean(m, start){
+  const d = DATA.density[m]; if (!d) return null;
+  const s = Math.max(qi(start), qi(CRPS_START)); let t=0,n=0;
+  for (let i=s;i<=qi(LAST_ACTUAL);i++) if (d.crps[i]!==null){t+=d.crps[i];n++;}
+  return n? t/n : null;
+}
+function coverage(m, z){
+  const d = DATA.density[m]; if (!d) return null; let n=0,k=0;
+  for (let i=qi(CRPS_START);i<=qi(LAST_ACTUAL);i++) if (d.mu[i]!==null && ACT[i]!==null){n++; if (Math.abs(ACT[i]-d.mu[i])<=z*d.sd[i]) k++;}
+  return n? 100*k/n : null;
+}
+const metricVal = (m, met, p) => met==="rmse" ? rmse(errs(m, PSTART[p])) : met==="mae" ? mae(errs(m, PSTART[p])) : crpsMean(m, PSTART[p]);
+const fmt = (v, d=2) => v===null || v===undefined || isNaN(v) ? "–" : v.toFixed(d);
+
+// ---- DOM helpers (textContent only)
+function el(tag, attrs={}, text){ const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,v); if (text!==undefined) e.textContent=text; return e; }
+function lineKey(color, dash){
+  const ns="http://www.w3.org/2000/svg", s=document.createElementNS(ns,"svg"); s.setAttribute("width","18"); s.setAttribute("height","8");
+  const l=document.createElementNS(ns,"line"); l.setAttribute("x1","1");l.setAttribute("x2","17");l.setAttribute("y1","4");l.setAttribute("y2","4");
+  l.setAttribute("stroke",color); l.setAttribute("stroke-width","2.5"); l.setAttribute("stroke-linecap","round"); if (dash&&dash.length) l.setAttribute("stroke-dasharray",dash.join(" "));
+  s.appendChild(l); return s;
+}
+function rectKey(color){ const s=el("span"); s.style.cssText=`width:10px;height:10px;border-radius:2px;background:${color};display:inline-block`; return s; }
+function legend(id, items){ const L=$(id); L.replaceChildren(); for (const it of items){ const sp=el("span"); sp.appendChild(it.rect? rectKey(it.color) : lineKey(it.color,it.dash)); sp.appendChild(document.createTextNode(it.label)); L.appendChild(sp);} }
+
+// ---- chips
+function buildChips(){
+  const C=$("#chips"); C.replaceChildren();
+  for (const m of MODELS){
+    const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.selected.has(m))});
+    b.appendChild(lineKey(colorOf(m), dashOf(m))); b.appendChild(document.createTextNode(m));
+    b.onclick=()=>{ state.selected.has(m)? state.selected.delete(m) : state.selected.add(m); renderAll(); };
+    C.appendChild(b);
+  }
+}
+$("#selAll").onclick=()=>{MODELS.forEach(m=>state.selected.add(m)); renderAll();};
+$("#selNone").onclick=()=>{state.selected.clear(); renderAll();};
+$("#selBest").onclick=()=>{ const r=MODELS.map(m=>[m,metricVal(m,"rmse",state.period)]).sort((a,b)=>a[1]-b[1]).slice(0,4); state.selected=new Set(r.map(x=>x[0])); renderAll(); };
+function segment(id, key, attr){
+  document.querySelectorAll(`${id} button`).forEach(b=>b.onclick=()=>{ state[key]=b.dataset[attr]; document.querySelectorAll(`${id} button`).forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderAll(); });
+}
+segment("#period","period","p"); segment("#metric","metric","m"); segment("#shapKind","shapKind","k");
+
+// ---- chart defaults
+const charts = {};
+function baseOpts(){
+  const g=css("--grid"), t=css("--text-secondary"), ax=css("--axis");
+  Chart.defaults.font.family='system-ui,-apple-system,"Segoe UI",sans-serif';
+  Chart.defaults.color=t;
+  return {responsive:true, maintainAspectRatio:false, animation:{duration:250},
+    interaction:{mode:"index",intersect:false},
+    plugins:{legend:{display:false}, tooltip:tooltipOpts()},
+    scales:{x:{grid:{display:false},border:{color:ax},ticks:{maxRotation:0,autoSkipPadding:14}},
+            y:{grid:{color:g},border:{display:false},ticks:{callback:v=>v+"%"}}}};
+}
+function tooltipOpts(){
+  return {backgroundColor:css("--surface-1"), titleColor:css("--text-secondary"), bodyColor:css("--text-primary"),
+    borderColor:css("--border"), borderWidth:1, padding:10, boxPadding:6, usePointStyle:true,
+    bodyFont:{weight:"600"}, titleFont:{weight:"400"},
+    callbacks:{labelPointStyle:ctx=>({pointStyle:"line",rotation:0})}};
+}
+const crosshair = {id:"crosshair", afterDraw(c){ const a=c.tooltip&&c.tooltip.getActiveElements(); if(!a||!a.length||c.config.type!=="line") return;
+  const x=a[0].element.x, {top,bottom}=c.chartArea, ctx=c.ctx; ctx.save(); ctx.strokeStyle=css("--axis"); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,bottom); ctx.stroke(); ctx.restore(); }};
+const nowShade = {id:"nowShade", beforeDatasetsDraw(c){ const xs=c.scales.x; if(!xs) return; const i=c.data.labels.indexOf(NOW_Q); if(i<0) return;
+  const w=(xs.getPixelForValue(1)-xs.getPixelForValue(0))||20, x=xs.getPixelForValue(i), ctx=c.ctx; ctx.save(); ctx.fillStyle=css("--wash"); ctx.fillRect(x-w/2,c.chartArea.top,w,c.chartArea.bottom-c.chartArea.top);
+  ctx.fillStyle=css("--text-secondary"); ctx.font='11px system-ui'; ctx.textAlign="center"; ctx.fillText("nowcast", x, c.chartArea.top+12); ctx.restore(); }};
+function mk(id, cfg){ if (charts[id]) charts[id].destroy(); cfg.plugins=[crosshair,nowShade,...(cfg.plugins||[])]; charts[id]=new Chart($(id),cfg); }
+
+// ---- KPIs
+function renderKpis(){
+  const K=$("#kpis"); K.replaceChildren();
+  const sel=[...state.selected];
+  const nowVals=sel.map(m=>DATA.models[m].yoy[qi(NOW_Q)]).filter(v=>v!==null).sort((a,b)=>a-b);
+  const med=nowVals.length? (nowVals.length%2? nowVals[(nowVals.length-1)/2] : (nowVals[nowVals.length/2-1]+nowVals[nowVals.length/2])/2) : null;
+  const rk=MODELS.map(m=>[m,metricVal(m,"rmse",state.period)]).sort((a,b)=>a[1]-b[1]);
+  const ck=MODELS.map(m=>[m,crpsMean(m,PSTART[state.period])]).filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1]);
+  const nh=DATA.nowhub[NOW_Q];
+  const tiles=[
+    ["2026Q3 nowcast · median of selected", med===null?"–":fmt(med,1)+"%", nowVals.length? `range ${fmt(nowVals[0],1)}–${fmt(nowVals[nowVals.length-1],1)}% · ${nowVals.length} models` : "select models"],
+    ["IMF NowHub · 2026Q3", nh? fmt(nh.nowcast,1)+"%":"–", "best NowHub model"],
+    ["Lowest RMSE · "+ $(`#period button[data-p="${state.period}"]`).textContent, fmt(rk[0][1])+" pp", rk[0][0]],
+    ["Lowest CRPS · density", ck.length? fmt(ck[0][1])+" pp":"–", ck.length? ck[0][0] : ""]
+  ];
+  for (const [k,v,n] of tiles){ const d=el("div",{class:"kpi"}); d.appendChild(el("div",{class:"k"},k)); d.appendChild(el("div",{class:"v"},v)); d.appendChild(el("div",{class:"n"},n)); K.appendChild(d); }
+}
+
+// ---- line chart
+function renderLine(){
+  const s=qi(PSTART[state.period]), labels=Q.slice(s);
+  const ds=[{label:"Actual (SA index, y/y)", data:ACT.slice(s), borderColor:css("--text-primary"), backgroundColor:css("--text-primary"), borderWidth:3, pointRadius:3.5, pointHoverRadius:5, spanGaps:false, order:0}];
+  const items=[{label:"Actual",color:css("--text-primary")}];
+  for (const m of MODELS) if (state.selected.has(m)){
+    ds.push({label:m, data:DATA.models[m].yoy.slice(s), borderColor:colorOf(m), backgroundColor:colorOf(m), borderDash:dashOf(m), borderWidth:2, pointRadius:0, pointHoverRadius:4, tension:0});
+    items.push({label:m,color:colorOf(m),dash:dashOf(m)});
+  }
+  legend("#lgLine", items);
+  const o=baseOpts(); o.plugins.tooltip.callbacks.label=c=>` ${fmt(c.parsed.y,2)}%   ${c.dataset.label}`;
+  o.plugins.tooltip.itemSort=(a,b)=>b.parsed.y-a.parsed.y;
+  mk("#cLine",{type:"line",data:{labels,datasets:ds},options:o});
+}
+
+// ---- accuracy bars
+function renderAcc(){
+  const met=state.metric, p=state.period;
+  const rows=[...state.selected].map(m=>[m,metricVal(m,met,p)]).filter(r=>r[1]!==null&&!isNaN(r[1])).sort((a,b)=>a[1]-b[1]);
+  const start = met==="crps" ? (qi(PSTART[p])>qi(CRPS_START)? PSTART[p] : CRPS_START) : PSTART[p];
+  $("#accCap").textContent = `${met.toUpperCase()} of y/y nowcasts, ${start}–${LAST_ACTUAL}, percentage points (lower is better).` + (met==="crps"?" CRPS evaluates the whole predictive density.":"");
+  const o=baseOpts(); o.indexAxis="y"; o.interaction={mode:"nearest",intersect:true,axis:"y"};
+  o.scales={x:{grid:{color:css("--grid")},border:{display:false},beginAtZero:true,ticks:{callback:v=>v}},y:{grid:{display:false},border:{color:css("--axis")}}};
+  o.plugins.tooltip.callbacks={title:c=>c[0].label,label:c=>{ const m=c.label, mc=DATA.mcs[m]; return [` ${fmt(c.parsed.x,3)} pp ${met.toUpperCase()}`].concat(mc&&met!=="crps"?[` MCS p = ${fmt(mc[p],2)}${mc[p]<0.10?" (excluded)":""}`]:[]); }};
+  const lab={id:"vals",afterDatasetsDraw(c){ const ctx=c.ctx; ctx.save(); ctx.fillStyle=css("--text-primary"); ctx.font='600 12px system-ui'; ctx.textBaseline="middle";
+    c.getDatasetMeta(0).data.forEach((b,i)=>ctx.fillText(fmt(c.data.datasets[0].data[i]),b.x+6,b.y)); ctx.restore(); }};
+  mk("#cAcc",{type:"bar",data:{labels:rows.map(r=>r[0]),datasets:[{data:rows.map(r=>r[1]),backgroundColor:rows.map(r=>colorOf(r[0])),borderRadius:{topRight:4,bottomRight:4},borderSkipped:"start",barPercentage:0.72,categoryPercentage:0.9}]},options:o,plugins:[lab]});
+}
+
+// ---- density fan
+function renderDens(){
+  const m=state.densModel, d=DATA.density[m]; const s=qi(CRPS_START), labels=Q.slice(s);
+  const mu=d.mu.slice(s), sd=d.sd.slice(s);
+  const band=(z,sign)=>mu.map((v,i)=>v===null?null:v+sign*z*sd[i]);
+  const ds=[
+    {label:"90% upper",data:band(1.645,1),borderWidth:0,pointRadius:0,fill:"+1",backgroundColor:css("--band90")},
+    {label:"90% lower",data:band(1.645,-1),borderWidth:0,pointRadius:0,fill:false},
+    {label:"68% upper",data:band(1,1),borderWidth:0,pointRadius:0,fill:"+1",backgroundColor:css("--band68")},
+    {label:"68% lower",data:band(1,-1),borderWidth:0,pointRadius:0,fill:false},
+    {label:"Nowcast",data:mu,borderColor:css("--s1"),borderWidth:2,pointRadius:0,pointHoverRadius:4},
+    {label:"Actual",data:ACT.slice(s),borderColor:css("--text-primary"),backgroundColor:css("--text-primary"),showLine:false,pointRadius:4,pointHoverRadius:6}
+  ];
+  legend("#lgDens",[{label:"Nowcast ("+m+")",color:css("--s1")},{label:"68% band",color:css("--band68"),rect:true},{label:"90% band",color:css("--band90"),rect:true},{label:"Actual",color:css("--text-primary")}]);
+  const o=baseOpts();
+  o.plugins.tooltip.filter=c=>!c.dataset.label.includes("lower")&&!c.dataset.label.includes("upper");
+  o.plugins.tooltip.callbacks.label=c=>` ${fmt(c.parsed.y,2)}%   ${c.dataset.label}`;
+  o.plugins.tooltip.callbacks.afterBody=c=>{ const i=c[0].dataIndex; return sd[i]===null?"":[` 68%: ${fmt(mu[i]-sd[i],1)} to ${fmt(mu[i]+sd[i],1)}%`,` 90%: ${fmt(mu[i]-1.645*sd[i],1)} to ${fmt(mu[i]+1.645*sd[i],1)}%`]; };
+  mk("#cDens",{type:"line",data:{labels,datasets:ds},options:o});
+}
+
+// ---- NowHub
+function renderNH(){
+  const qs=Object.keys(DATA.nowhub).sort(); const idx=qs.map(qi);
+  const ds=[{label:"Official (published)",data:qs.map(q=>DATA.nowhub[q].official),borderColor:css("--text-primary"),backgroundColor:css("--text-primary"),borderWidth:3,pointRadius:4},
+            {label:"IMF NowHub",data:qs.map(q=>DATA.nowhub[q].nowcast),borderColor:css("--text-secondary"),backgroundColor:css("--text-secondary"),borderDash:[2,3],borderWidth:2.5,pointRadius:4,pointStyle:"rectRot"}];
+  const items=[{label:"Official",color:css("--text-primary")},{label:"IMF NowHub",color:css("--text-secondary"),dash:[2,3]}];
+  for (const m of MODELS) if (state.selected.has(m)){ ds.push({label:m,data:idx.map(i=>DATA.models[m].yoy[i]),borderColor:colorOf(m),backgroundColor:colorOf(m),borderDash:dashOf(m),borderWidth:2,pointRadius:2.5}); items.push({label:m,color:colorOf(m),dash:dashOf(m)}); }
+  legend("#lgNH",items);
+  const o=baseOpts(); o.plugins.tooltip.callbacks.label=c=>` ${fmt(c.parsed.y,2)}%   ${c.dataset.label}`; o.plugins.tooltip.itemSort=(a,b)=>b.parsed.y-a.parsed.y;
+  mk("#cNH",{type:"line",data:{labels:qs,datasets:ds},options:o});
+  // table
+  const T=$("#tNH"); T.replaceChildren(); const done=qs.filter(q=>DATA.nowhub[q].official!==null);
+  const hr=el("tr"); hr.appendChild(el("th",{},"Model")); done.forEach(q=>hr.appendChild(el("th",{},"Error "+q))); hr.appendChild(el("th",{},"RMSE")); T.appendChild(hr);
+  const rows=[["IMF NowHub",done.map(q=>DATA.nowhub[q].nowcast-DATA.nowhub[q].official)]];
+  for (const m of MODELS) if (state.selected.has(m)) rows.push([m,done.map(q=>DATA.models[m].yoy[qi(q)]-DATA.nowhub[q].official)]);
+  rows.map(r=>[...r,rmse(r[1])]).sort((a,b)=>a[2]-b[2]).forEach((r,k)=>{ const tr=el("tr",k===0?{class:"best"}:{}); tr.appendChild(el("td",{},r[0])); r[1].forEach(e=>tr.appendChild(el("td",{},(e>0?"+":"")+fmt(e,1)))); tr.appendChild(el("td",{},fmt(r[2]))); T.appendChild(tr); });
+}
+
+// ---- SHAP
+const SHAPNAME={lasso:"Lasso (holdout)",ridge:"Ridge (holdout)",rf:"Random Forest (holdout)",xgb:"XGBoost (holdout)"};
+function renderShap(){
+  const s=DATA.shap[state.shapModel], k=state.shapKind, g=s[k].groups;
+  const rows=Object.entries(g).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  $("#shapCap").textContent = k==="global" ? "Mean |SHAP| over the training sample, summed by indicator group (pp of q/q growth)."
+    : `Contribution to the 2026Q3 nowcast (pp of q/q growth): base ${fmt(s.base,2)} + contributions = ${fmt(s.nowcast,2)}.`;
+  const base=colorOf(SHAPNAME[state.shapModel]);
+  const o=baseOpts(); o.indexAxis="y"; o.interaction={mode:"nearest",intersect:true,axis:"y"};
+  o.scales={x:{grid:{color:css("--grid")},border:{display:false},ticks:{callback:v=>v}},y:{grid:{display:false},border:{color:css("--axis")}}};
+  o.plugins.tooltip.callbacks={title:c=>c[0].label,label:c=>` ${fmt(c.parsed.x,3)} pp`};
+  mk("#cShap",{type:"bar",data:{labels:rows.map(r=>r[0]),datasets:[{data:rows.map(r=>r[1]),backgroundColor:rows.map(r=> k==="current" && r[1]<0 ? css("--s8") : base),borderRadius:4,borderSkipped:false,barPercentage:0.72}]},options:o});
+  const L=$("#shapTop"); L.replaceChildren(); L.appendChild(el("li",{},"Top indicators"));
+  L.firstChild.style.cssText="color:var(--text-secondary);font-size:11px;text-transform:uppercase;letter-spacing:.04em";
+  for (const [code,name,v] of s[k].top.slice(0,8)){ const li=el("li"); const n=el("span",{class:"nm"}); n.appendChild(el("b",{},code+" ")); n.appendChild(document.createTextNode(name)); li.appendChild(n); li.appendChild(el("b",{},(v>0&&k==="current"?"+":"")+fmt(v,3))); L.appendChild(li); }
+}
+
+// ---- summary table
+let sortKey="ex", sortAsc=true;
+function renderTable(){
+  const p=state.period;
+  const cols=[["Model","m"],["RMSE total","tot"],["RMSE ex-COVID","ex"],["RMSE recent","rec"],["MCS p","mcs"],["CRPS","crps"],["Cov. 68%","c68"],["Cov. 90%","c90"],["2026Q3 nowcast","now"]];
+  const data=MODELS.map(m=>({m,tot:rmse(errs(m,"2020Q1")),ex:rmse(errs(m,"2021Q3")),rec:rmse(errs(m,"2024Q3")),mcs:DATA.mcs[m]?DATA.mcs[m][p]:null,crps:crpsMean(m,CRPS_START),c68:coverage(m,1),c90:coverage(m,1.645),now:DATA.models[m].yoy[qi(NOW_Q)]}));
+  data.sort((a,b)=>{const x=a[sortKey],y=b[sortKey]; if(typeof x==="string") return sortAsc?x.localeCompare(y):y.localeCompare(x); return sortAsc?(x??1e9)-(y??1e9):(y??-1e9)-(x??-1e9);});
+  const T=$("#tSum"); T.replaceChildren(); const hr=el("tr");
+  cols.forEach(([h,k])=>{ const th=el("th",{scope:"col"},h+(k===sortKey?(sortAsc?" ↑":" ↓"):"")); if(k==="mcs") th.title="Model Confidence Set p-value for the selected window"; th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else {sortKey=k; sortAsc=k!=="mcs";} renderTable(); }; hr.appendChild(th); });
+  T.appendChild(hr);
+  const best=Math.min(...data.map(d=>d.ex));
+  for (const d of data){ const tr=el("tr",d.ex===best?{class:"best"}:{}); const td=el("td"); td.appendChild(lineKey(colorOf(d.m),dashOf(d.m))); td.appendChild(document.createTextNode(" "+d.m)); if(d.mcs!==null&&d.mcs<0.10){ td.appendChild(el("span",{class:"tag"},"out of MCS")); } tr.appendChild(td);
+    [["tot",2],["ex",2],["rec",2],["mcs",2],["crps",2],["c68",0],["c90",0],["now",2]].forEach(([k,dg])=>tr.appendChild(el("td",{},fmt(d[k],dg)+(k.startsWith("c")&&k!=="crps"&&d[k]!==null?"%":k==="now"?"%":""))));
+    T.appendChild(tr); }
+}
+
+// ---- selects
+function fillSelect(id, opts, val, key){ const S=$(id); S.replaceChildren(); for (const [v,t] of opts){ const o=el("option",{value:v},t); if(v===val) o.selected=true; S.appendChild(o);} S.onchange=()=>{state[key]=S.value; renderAll();}; }
+fillSelect("#densModel", MODELS.filter(m=>DATA.density[m]).map(m=>[m,m]), state.densModel, "densModel");
+fillSelect("#shapModel", Object.keys(SHAPNAME).filter(k=>DATA.shap[k]).map(k=>[k,SHAPNAME[k]]), state.shapModel, "shapModel");
+
+function renderAll(){ buildChips(); renderKpis(); renderLine(); renderAcc(); renderDens(); renderNH(); renderShap(); renderTable(); }
+$("#theme").onclick=()=>{ const r=document.documentElement; const dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark? "light":"dark"; renderAll(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+renderAll();
+})();
+</script>
+</body>
+</html>
