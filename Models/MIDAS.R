@@ -139,6 +139,10 @@ VARS_MIDAS <- c(
   # External conditions (US)
   "UNEM_US", "EFFR_US", "IPI_US", "MTB_6"
 )
+# Extra variables for experiments (e.g. unstructured block), comma-separated:
+#   ESA_MIDAS_EXTRA="SAT_NTL,SAT_NO2,PW_CALLS"
+.extra <- trimws(strsplit(Sys.getenv("ESA_MIDAS_EXTRA", ""), ",")[[1]])
+VARS_MIDAS <- unique(c(VARS_MIDAS, .extra[nzchar(.extra)]))
 
 # =============================================================================
 # 2. HELPER FUNCTIONS

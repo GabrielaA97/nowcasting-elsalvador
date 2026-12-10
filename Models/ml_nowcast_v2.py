@@ -70,6 +70,7 @@ N_LAGS_FEATURES = 4
 N_HOLDOUT_QUARTERS = 8
 TSCV_K = 5            # number of validation blocks
 TSCV_BLOCK = 4        # quarters per validation block
+MIN_TRAIN_OBS = 12    # monthly obs a predictor needs in the training window
 MIN_TRAIN_Q = 16      # minimum quarters before the first validation block
 
 GRIDS = {
@@ -169,6 +170,12 @@ def run_ml(name, data, metadata, origins, cv, impute):
         actual = float(actual.values[0]) if len(actual) and not pd.isna(actual.values[0]) else np.nan
         cutoff = nd - pd.DateOffset(months=3)
         train_raw = data.loc[(data["date"] >= TRAIN_START) & (data["date"] <= cutoff)].copy()
+        # predictors with too little history at this origin (e.g. satellite or
+        # PortWatch series that start in 2019) enter only once they have
+        # MIN_TRAIN_OBS monthly observations in the training window
+        keep = [c for c in train_raw.columns if c in ("date", TARGET_VARIABLE)
+                or train_raw[c].notna().sum() >= MIN_TRAIN_OBS]
+        train_raw = train_raw[keep]
 
         imp = Imputer(impute, train_raw, metadata)
         train_flat = flatten_data(imp.fill(train_raw), TARGET_VARIABLE, N_LAGS_FEATURES)
@@ -185,7 +192,7 @@ def run_ml(name, data, metadata, origins, cv, impute):
             sc, model = None, make_model(name, params).fit(X, y)
 
         for lag in LAGS:
-            vint = gen_lagged_data(metadata, data, nowcast_date, lag)
+            vint = gen_lagged_data(metadata, data, nowcast_date, lag)[keep]
             vflat = flatten_data(imp.fill(vint), TARGET_VARIABLE, N_LAGS_FEATURES)
             target = vflat.loc[vflat["date"] == nd]
             if target.empty:

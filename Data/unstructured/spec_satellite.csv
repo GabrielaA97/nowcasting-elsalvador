@@ -1,0 +1,5 @@
+series,file,column,transform,months_lag,name
+SAT_NTL,gee_SLV.csv,SLV_ntl,yoy_log,1,Night-time lights
+SAT_NO2,gee_SLV.csv,SLV_no2,yoy_log,1,Tropospheric NO2
+SAT_NDVI,gee_SLV.csv,SLV_ndvi,anom,1,NDVI anomaly
+SAT_PCP,gee_SLV.csv,SLV_pcp,anom,1,Precipitation anomaly
