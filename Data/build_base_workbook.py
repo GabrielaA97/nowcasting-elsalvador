@@ -130,11 +130,15 @@ def main():
     upd = {c: (f, d0, d1) for c, f, d0, d1, _ in log}
     md["last_update_file"] = [upd[c][0] if c in upd else "" for c in codes]
     src = pd.read_csv(a.sources) if a.sources else pd.DataFrame(columns=["source_id", "codes", "url"])
-    code2src = {c.strip(): r for _, r in src.iterrows() for c in str(r["codes"]).split(";")}
+    code2src = {}
+    for _, r in src.iterrows():                       # first (current) source listed for a code wins
+        for c in str(r["codes"]).split(";"):
+            code2src.setdefault(c.strip(), r)
     md["source_id"] = [code2src[c]["source_id"] if c in code2src else "" for c in codes]
     md["source_url"] = [code2src[c]["url"] if c in code2src else "" for c in codes]
     md["months_lag_calendar"] = [code2src[c].get("months_lag_calendar", "") if c in code2src else "" for c in codes]
-    md["lag_check"] = ["" if v in ("", None) or pd.isna(v) else ("OK" if int(v) == int(m) else f"REVISAR: modelo {int(m)}, calendario {int(v)}")
+    num = lambda v: pd.to_numeric(v, errors="coerce")
+    md["lag_check"] = ["" if pd.isna(num(v)) else ("OK" if int(num(v)) == int(m) else f"REVISAR: modelo {int(m)}, calendario {int(num(v))}")
                        for v, m in zip(md["months_lag_calendar"], md["months_lag"])]
 
     # ---- write -----------------------------------------------------------
