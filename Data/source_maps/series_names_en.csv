@@ -1,0 +1,124 @@
+series,name_en
+GDP,"GDP, chain-linked volume index (2014=100), SA: Total"
+GDP_AG,"GDP, chain-linked volume index (2014=100), SA: Agriculture, livestock, forestry and fishing"
+GDP_EM,"GDP, chain-linked volume index (2014=100), SA: Mining and quarrying"
+GDP_IN,"GDP, chain-linked volume index (2014=100), SA: Manufacturing"
+GDP_EG,"GDP, chain-linked volume index (2014=100), SA: Electricity, gas, steam and air conditioning supply"
+GDP_AA,"GDP, chain-linked volume index (2014=100), SA: Water supply, sewerage and waste management"
+GDP_CO,"GDP, chain-linked volume index (2014=100), SA: Construction"
+GDP_CP,"GDP, chain-linked volume index (2014=100), SA: Wholesale and retail trade; repair of motor vehicles"
+GDP_TA,"GDP, chain-linked volume index (2014=100), SA: Transportation and storage"
+GDP_AS,"GDP, chain-linked volume index (2014=100), SA: Accommodation and food services"
+GDP_IC,"GDP, chain-linked volume index (2014=100), SA: Information and communication"
+GDP_FS,"GDP, chain-linked volume index (2014=100), SA: Financial and insurance activities"
+GDP_AI,"GDP, chain-linked volume index (2014=100), SA: Real estate activities"
+GDP_AP,"GDP, chain-linked volume index (2014=100), SA: Professional, scientific and technical activities"
+GDP_SA,"GDP, chain-linked volume index (2014=100), SA: Administrative and support services"
+GDP_PD,"GDP, chain-linked volume index (2014=100), SA: Public administration and defense; compulsory social security"
+GDP_EN,"GDP, chain-linked volume index (2014=100), SA: Education"
+GDP_SH,"GDP, chain-linked volume index (2014=100), SA: Human health and social work"
+GDP_AE,"GDP, chain-linked volume index (2014=100), SA: Arts, entertainment and recreation"
+GDP_OA,"GDP, chain-linked volume index (2014=100), SA: Other service activities"
+CE_TOT_VV,"FUSADES business confidence: All sectors, sales volume"
+CE_TOT_VI,"FUSADES business confidence: All sectors, investment volume"
+CE_IND_VV,"FUSADES business confidence: Industry, sales volume"
+CE_IND_VI,"FUSADES business confidence: Industry, investment volume"
+CE_CON_AG,"FUSADES business confidence: Construction, overall activity"
+CE_CON_VI,"FUSADES business confidence: Construction, investment volume"
+CE_COM_VV,"FUSADES business confidence: Trade, sales volume"
+CE_COM_VI,"FUSADES business confidence: Trade, investment volume"
+CE_SER_VV,"FUSADES business confidence: Services, sales volume"
+CE_SER_VI,"FUSADES business confidence: Services, investment volume"
+IPI,"Industrial Production Index (IPI), SA"
+IVAE_TOT,"IVAE (economic activity volume index), SA: Total"
+IVAE_AG,"IVAE (economic activity volume index), SA: Agriculture"
+IVAE_IN,"IVAE (economic activity volume index), SA: Industrial production (same as IPI)"
+IVAE_CO,"IVAE (economic activity volume index), SA: Construction"
+IVAE_CT,"IVAE (economic activity volume index), SA: Trade, transport and storage, accommodation and food"
+IVAE_IC,"IVAE (economic activity volume index), SA: Information and communication"
+IVAE_AF,"IVAE (economic activity volume index), SA: Financial activities"
+IVAE_AI,"IVAE (economic activity volume index), SA: Real estate activities"
+IVAE_AP,"IVAE (economic activity volume index), SA: Professional and administrative activities"
+IVAE_AA,"IVAE (economic activity volume index), SA: Public administration, education and health"
+PRO_ENER,Electricity production (thousand kWh)
+CON_ENER,Electricity consumption (thousand kWh)
+CON_APA_CEM,Apparent cement consumption (thousand 42.5 kg bags)
+TRAN_CAR_AE,Air cargo transport (thousand kg)
+TRAN_CAR_MR,Maritime cargo transport (thousand metric tons)
+ISSS_PRIM,"ISSS contributors, primary sector"
+ISSS_SEC,"ISSS contributors, secondary sector"
+ISSS_TER,"ISSS contributors, tertiary sector"
+ENT_PAS,Passenger arrivals (persons)
+SAL_PAS,Passenger departures (persons)
+EXP_CO,Exports: green coffee and other unprocessed coffee
+EXP_AG,"Exports: agriculture, livestock, forestry and fishing excl. coffee"
+EXP_MC,Exports: mining and quarrying
+EXP_AC,Exports: cane sugar and other sugars
+EXP_CP,Exports: processed coffee
+EXP_IM,Exports: manufacturing excl. sugar and processed coffee
+EXP_SE,"Exports: electricity, gas, steam and air conditioning"
+EXP_CM,Exports: wholesale and retail trade
+EXP_MO,"Exports: maquila, other products"
+EXP_MP,"Exports: maquila, knitted apparel"
+EXP_MT,"Exports: maquila, textile products"
+IMP_CO,Imports: green coffee and other unprocessed coffee
+IMP_AG,"Imports: agriculture, livestock, forestry and fishing excl. coffee"
+IMP_MC,Imports: mining and quarrying
+IMP_AC,Imports: cane sugar and other sugars
+IMP_CP,Imports: processed coffee
+IMP_IM,Imports: manufacturing excl. sugar and processed coffee
+IMP_SE,"Imports: electricity, gas, steam and air conditioning"
+IMP_CM,Imports: wholesale and retail trade
+IMP_MO,"Imports: maquila, other products"
+IMP_MP,"Imports: maquila, knitted apparel"
+IMP_MT,"Imports: maquila, textile products"
+IMP_D_BN,Imports by economic use: non-durable consumer goods
+IMP_D_BD,Imports by economic use: durable consumer goods
+IMP_D_IM,"Imports by economic use: intermediate goods, manufacturing"
+IMP_D_BA,"Imports by economic use: intermediate goods, agriculture"
+IMP_D_BC,"Imports by economic use: intermediate goods, construction"
+IMP_D_BO,"Imports by economic use: intermediate goods, other"
+IMP_D_BM,"Imports by economic use: capital goods, manufacturing"
+IMP_D_BT,"Imports by economic use: capital goods, transport and communication"
+IMP_D_BCA,"Imports by economic use: capital goods, agriculture"
+IMP_D_BCC,"Imports by economic use: capital goods, construction"
+IMP_D_BIC,"Imports by economic use: capital goods, trade"
+IMP_D_BCS,"Imports by economic use: capital goods, services"
+IMP_D_BE,"Imports by economic use: capital goods, electricity, water and services"
+IMP_D_BCB,"Imports by economic use: capital goods, banking"
+IMP_D_MA,Imports by economic use: maquila
+REM,Family remittance inflows
+UNEM_US,"US unemployment rate, SA"
+UNEM_US_LA,"US unemployment rate, Hispanic or Latino, SA"
+EFFR_US,Effective federal funds rate (monthly average)
+IPI_US,"US industrial production index (2017=100), SA"
+IPM_US,"US industrial production: manufacturing (NAICS, 2017=100), SA"
+MTB_6,"6-month Treasury bill rate, secondary market"
+INGT_ISR,Central government tax revenue (net): income tax
+INGT_TRP,Central government tax revenue (net): property transfer tax
+INGT_IMP,Central government tax revenue (net): import duties
+INGT_COP,Central government tax revenue (net): excise taxes on products
+INGT_IVA,Central government tax revenue (net): value added tax (VAT)
+INGT_OTR,Central government tax revenue (net): other taxes
+INGT_FOV,Central government tax revenue (net): special contributions (FOVIAL)
+INGC_CSS,NFPS current revenue: social security contributions (discontinued; merged into INGC_NOT)
+INGC_NOT,NFPS current revenue: non-tax revenue incl. social security contributions
+INGC_SEM,NFPS current revenue: operating surplus of public enterprises
+INGC_TRP,NFPS current revenue: transfers from public financial institutions (discontinued)
+GPC,NFPS public consumption expenditure
+GIP,NFPS gross public investment
+BFG,NFPS overall fiscal balance excluding grants
+M3,Broad money (M3)
+CTC,"Bank credit (stock) by destination: consumer, credit cards"
+CCO,"Bank credit (stock) by destination: consumer, other"
+CCV,Bank credit (stock) by destination: housing
+CAG,"Bank credit (stock) by destination: agriculture, livestock, forestry and fishing"
+CCON,Bank credit (stock) by destination: construction
+CPI,Bank credit (stock) by destination: manufacturing
+CCR,"Bank credit (stock) by destination: trade, restaurants and hotels"
+CTA,"Bank credit (stock) by destination: transport, storage and communication"
+COS,Bank credit (stock) by destination: other services
+COPN,Bank credit (stock) by destination: other unclassified loans
+TIP_30,"Deposit interest rate, 30 days"
+TIP_180,"Deposit interest rate, 180 days"
+TPR1,"Lending interest rate, up to 1 year"

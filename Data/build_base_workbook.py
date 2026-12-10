@@ -91,6 +91,7 @@ def main():
     ap.add_argument("--defl-update", nargs="*", default=[], help="NAME:PARSED.csv:column label, e.g. IPC:raw/_parsed_ipc.csv:Índice general")
     ap.add_argument("--update", nargs="*", default=[])
     ap.add_argument("--sources", default=None, help="sources.csv registry")
+    ap.add_argument("--names-en", default=None, help="series_names_en.csv (series, name_en)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -121,10 +122,12 @@ def main():
     last = data.apply(lambda s: s.last_valid_index())
     md = pd.DataFrame({
         "series": codes,
-        "name": meta.loc[codes, "name"].values,
+        "name": (pd.read_csv(a.names_en).set_index("series")["name_en"].reindex(codes).fillna(meta.loc[codes, "name"]).values
+                 if a.names_en else meta.loc[codes, "name"].values),
+        "name_original": meta.loc[codes, "name"].values,
         "name_source": info.reindex(codes)["name_source"].values,
         "source": info.reindex(codes)["source"].values,
-        "unit": info.reindex(codes)["unit"].values,
+        "unit": info.reindex(codes)["unit"].replace({"Indice": "Index", "Flujo": "Flow", "Tasa": "Rate"}).values,
         "freq": meta.loc[codes, "freq"].values,
         "deflator": dmap.reindex(codes).fillna("none").values,
         "months_lag": meta.loc[codes, "months_lag"].values,
@@ -146,7 +149,7 @@ def main():
     md["source_url"] = [code2src[c]["url"] if c in code2src else "" for c in codes]
     md["months_lag_calendar"] = [code2src[c].get("months_lag_calendar", "") if c in code2src else "" for c in codes]
     num = lambda v: pd.to_numeric(v, errors="coerce")
-    md["lag_check"] = ["" if pd.isna(num(v)) else ("OK" if int(num(v)) == int(m) else f"REVISAR: modelo {int(m)}, calendario {int(num(v))}")
+    md["lag_check"] = ["" if pd.isna(num(v)) else ("OK" if int(num(v)) == int(m) else f"REVIEW: model {int(m)}, calendar {int(num(v))}")
                        for v, m in zip(md["months_lag_calendar"], md["months_lag"])]
 
     # ---- write -----------------------------------------------------------
@@ -168,7 +171,7 @@ def main():
     for j, c in enumerate(codes, start=2):
         h = ws.cell(1, j)
         h.fill = HDR; h.font = FB
-        h.comment = Comment(f"{md.loc[j-2, 'name']}\nFuente: {md.loc[j-2, 'source']} | Unidad: {md.loc[j-2, 'unit']}", "build_base_workbook")
+        h.comment = Comment(f"{md.loc[j-2, 'name']}\nSource: {md.loc[j-2, 'source']} | Unit: {md.loc[j-2, 'unit']}", "build_base_workbook")
         s = data[c]
         if s.notna().any() and md.loc[j - 2, "include"] == 1:
             fv, lv = s.first_valid_index(), s.last_valid_index()
@@ -186,7 +189,7 @@ def main():
     for c in range(1, ws3.max_column + 1):
         ws3.cell(1, c).fill = HDR; ws3.cell(1, c).font = FB
         ws3.column_dimensions[get_column_letter(c)].width = 14
-    ws3.column_dimensions["B"].width = 60; ws3.column_dimensions["N"].width = 60
+    ws3.column_dimensions["B"].width = 60; ws3.column_dimensions["C"].width = 40
 
     ws4 = wb["SOURCES"]
     ws4.freeze_panes = "B2"
@@ -205,26 +208,26 @@ def main():
     rd = wb["README"]
     rd.delete_rows(1, rd.max_row)
     lines = [
-        ("Base de datos - Nowcasting PIB El Salvador", None),
-        ("Generada", dt.date.today().isoformat()),
+        ("Database - El Salvador GDP Nowcasting", None),
+        ("Generated", dt.date.today().isoformat()),
         ("", None),
-        ("Hojas", None),
-        ("DATA", "Series crudas tal como las publica la fuente. Mensuales cada mes; trimestrales solo en mar/jun/sep/dic. Amarillo = dato faltante dentro de la muestra de la serie (llenar)."),
-        ("DEFLATORS", "IPC e IPP en niveles (crudos). La deflactación se hace en código, no aquí."),
-        ("SOURCES", "Una fila por cuadro de origen: institución, nombre del cuadro, link de descarga, frecuencia, cuántas series tiene el cuadro y cuántas usa el modelo, códigos, parser y fecha de última descarga."),
-        ("METADATA", "Una fila por serie: fuente, unidad, frecuencia, deflactor, rezago de publicación, bloques DFM, incluida sí/no y motivo, primera/última observación, último archivo de actualización."),
+        ("Sheets", None),
+        ("DATA", "Raw series as published by the source. Monthly series every month; quarterly series only in Mar/Jun/Sep/Dec. Yellow = missing value within the series sample (to be filled)."),
+        ("DEFLATORS", "CPI (IPC) and PPI (IPP) levels (raw). Deflation is done in code, not here."),
+        ("SOURCES", "One row per source table: institution, table name (official Spanish title in brackets), download link, frequency, number of series in the table and used by the model, codes, parser, last download, next release and publication lag."),
+        ("METADATA", "One row per series: English name, original name, source, unit, frequency, deflator, publication lag (model vs release calendar), DFM blocks, included yes/no and reason, first/last observation, last update file."),
         ("", None),
-        ("Cómo actualizar", None),
-        ("1", "Pegar datos nuevos en DATA (misma columna, fila del mes). No agregar fórmulas."),
-        ("2", "Si cambia una definición o fuente, actualizar METADATA."),
-        ("3", "Correr el pipeline: build_panel_from_raw.py -> prepare_data_v2.R -> modelos."),
+        ("How to update", None),
+        ("1", "Download each table from the link in SOURCES and run the parser listed there (Data/build_base_workbook.py --update ...). Do not add formulas."),
+        ("2", "If a definition or source changes, update SOURCES and the code map in Data/source_maps/."),
+        ("3", "Run the pipeline: build_panel_from_raw.py -> prepare_data_v2.R -> models."),
         ("", None),
-        ("Cambios en esta versión", None),
+        ("Changes in this version", None),
     ]
     for c, f, d0, d1, n in log:
-        lines.append((c, f"{f}: {d0} a {d1}, {n} valores nuevos o revisados"))
-    lines.append(("Faltantes", f"{n_missing} celdas en amarillo en DATA (series incluidas)."))
-    lines.append(("Fuentes documentadas", f"{n_doc} de {len(codes)} series tienen fuente y link en SOURCES."))
+        lines.append((c, f"{f}: {d0} to {d1}, {n} new or revised values"))
+    lines.append(("Missing", f"{n_missing} yellow cells in DATA (included series)."))
+    lines.append(("Documented sources", f"{n_doc} of {len(codes)} series have a source and link in SOURCES."))
     for i, (x, y) in enumerate(lines, 1):
         rd.cell(i, 1, x).font = FB if y is None or i == 1 else F
         if y is not None:

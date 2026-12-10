@@ -19,16 +19,16 @@ GDP_EN,BCR,2026-03,1,
 GDP_SH,BCR,2026-03,1,
 GDP_AE,BCR,2026-03,1,
 GDP_OA,BCR,2026-03,1,
-CE_TOT_VV,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_TOT_VI,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_IND_VV,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_IND_VI,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_CON_AG,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_CON_VI,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_COM_VV,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_COM_VI,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_SER_VV,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
-CE_SER_VI,FUSADES,2024-06,0,FUSADES: sin datos públicos comparables después de 2024M6
+CE_TOT_VV,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_TOT_VI,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_IND_VV,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_IND_VI,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_CON_AG,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_CON_VI,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_COM_VV,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_COM_VI,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_SER_VV,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
+CE_SER_VI,FUSADES,2024-06,0,FUSADES: no comparable public data after 2024M6; released too late to be useful in a crisis
 IPI,BCR,2026-05,1,
 IVAE_TOT,BCR,2026-05,1,
 IVAE_AG,BCR,2026-05,1,
@@ -45,9 +45,9 @@ CON_ENER,BCR,2026-05,1,
 CON_APA_CEM,BCR,2026-05,1,
 TRAN_CAR_AE,BCR,2026-05,1,
 TRAN_CAR_MR,BCR,2026-05,1,
-ISSS_PRIM,ISSS,2023-12,0,ISSS: sin datos públicos comparables después de 2023M12
-ISSS_SEC,ISSS,2023-12,0,ISSS: sin datos públicos comparables después de 2023M12
-ISSS_TER,ISSS,2023-12,0,ISSS: sin datos públicos comparables después de 2023M12
+ISSS_PRIM,ISSS,2023-12,0,ISSS: no comparable public data after 2023M12
+ISSS_SEC,ISSS,2023-12,0,ISSS: no comparable public data after 2023M12
+ISSS_TER,ISSS,2023-12,0,ISSS: no comparable public data after 2023M12
 ENT_PAS,BCR,2026-05,1,
 SAL_PAS,BCR,2026-05,1,
 EXP_CO,BCR,2026-06,1,
@@ -85,7 +85,7 @@ IMP_D_BCC,BCR,2026-06,1,
 IMP_D_BIC,BCR,2026-06,1,
 IMP_D_BCS,BCR,2026-06,1,
 IMP_D_BE,BCR,2026-06,1,
-IMP_D_BCB,BCR,2026-06,0,Valores cercanos a cero (4 meses = 0.0): tasa de crecimiento indefinida
+IMP_D_BCB,BCR,2026-06,0,Near-zero values (4 months = 0.0): growth rate undefined
 IMP_D_MA,BCR,2026-06,1,
 REM,BCR,2026-06,1,
 UNEM_US,FRED,2026-06,1,
@@ -101,10 +101,10 @@ INGT_COP,BCR,2026-06,1,
 INGT_IVA,BCR,2026-06,1,
 INGT_OTR,BCR,2026-06,1,
 INGT_FOV,BCR,2026-06,1,
-INGC_CSS,BCR,2026-06,0,Fusionada en INGC_NOT: la serie SPNF del BCR desde 2020 ya no publica contribuciones a la seguridad social por separado
+INGC_CSS,BCR,2026-06,0,Merged into INGC_NOT: the BCR SPNF series since 2020 no longer reports social security contributions separately
 INGC_NOT,BCR,2026-06,1,
 INGC_SEM,BCR,2026-06,1,
-INGC_TRP,BCR,2024-06,0,Serie descontinuada: es 0 desde 2023 y no existe en la serie SPNF desde 2020
+INGC_TRP,BCR,2024-06,0,Discontinued: zero since 2023 and absent from the SPNF series since 2020
 GPC,BCR,2026-06,1,
 GIP,BCR,2026-06,1,
 BFG,BCR,2026-06,0,Fiscal balance changes sign: monthly growth rate not meaningful (79 values above 200%)
@@ -121,4 +121,4 @@ COS,BCR,2026-06,1,
 COPN,BCR,2026-06,1,
 TIP_30,BCR,2026-06,1,
 TIP_180,BCR,2026-06,1,
-TPR1,BCR,2024-06,0,Sin actualizar después de 2024-06
+TPR1,BCR,2024-06,0,Not updated after 2024-06
