@@ -1,4 +1,5 @@
 series,file,column,transform,months_lag,name
+SAT_NTL,gee_SLV_2012.csv,ntl,yoy_log,1,Night-time lights (VIIRS)
 SAT_NO2,gee_SLV_2012.csv,no2,yoy_log,1,Tropospheric NO2
 SAT_NDVI,gee_SLV_2012.csv,ndvi,anom,1,NDVI anomaly
 SAT_PCP,gee_SLV_2012.csv,pcp,anom,1,Precipitation anomaly
