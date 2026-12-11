@@ -24,9 +24,26 @@ import time
 import pandas as pd
 import requests
 
-URL = ("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/"
-       "Daily_Trade_Data/FeatureServer/0/query")
+ROOT = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
 PAGE = 1000
+URL = None
+
+
+def find_service():
+    """PortWatch has renamed its services over time: list them and pick the daily port one."""
+    js = requests.get(ROOT, params={"f": "json"}, timeout=60).json()
+    names = [s["name"] for s in js.get("services", [])]
+    print("PortWatch services found:", ", ".join(names) or "(none)")
+    pref = ["Daily_Ports_Data", "Daily_Port_Data", "Daily_Trade_Data"]
+    cands = [n for n in pref if n in names] + [n for n in names if "port" in n.lower()
+                                                and "daily" in n.lower() and n not in pref]
+    for n in cands:
+        url = f"{ROOT}/{n}/FeatureServer/0"
+        info = requests.get(url, params={"f": "json"}, timeout=60).json()
+        if "fields" in info:
+            print(f"Using service {n}; fields: {[f['name'] for f in info['fields']]}")
+            return url + "/query", [f["name"] for f in info["fields"]]
+    raise SystemExit("No daily port service found. Download the CSV by hand from portwatch.imf.org (Ports).")
 
 
 def fetch(where):
@@ -56,8 +73,16 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     out = a.out or f"portwatch_{a.iso3}"
+    global URL
+    URL, fields = find_service()
+    lower = {f.lower(): f for f in fields}
+    wheres = []
+    if "iso3" in lower:
+        wheres.append(f"{lower['iso3']}='{a.iso3}'")
+    if "country" in lower and a.iso3 == "SLV":
+        wheres.append(f"{lower['country']}='El Salvador'")
     df = None
-    for where in [f"ISO3='{a.iso3}'", f"iso3='{a.iso3}'"]:
+    for where in wheres:
         try:
             df = fetch(where)
             if len(df):
