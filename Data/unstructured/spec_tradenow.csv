@@ -1,0 +1,4 @@
+series,file,column,transform,months_lag,name
+TN_VIMP,tradenow_SLV.csv,value_import_total,yoy_log,1,TradeNow import value index (PortWatch)
+TN_VEXP,tradenow_SLV.csv,value_export_total,yoy_log,1,TradeNow export value index (PortWatch)
+TN_TRADE,tradenow_SLV.csv,trade_value,yoy_log,1,TradeNow total trade value index (PortWatch)
