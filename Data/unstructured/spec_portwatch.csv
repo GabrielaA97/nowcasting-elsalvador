@@ -1,0 +1,5 @@
+series,file,column,transform,months_lag,name
+PW_CALLS,portwatch_SLV_monthly.csv,portcalls,yoy_log,1,"Port calls, all vessels (PortWatch)"
+PW_IMP,portwatch_SLV_monthly.csv,import,yoy_log,1,"Estimated import volume, tonnes (PortWatch)"
+PW_EXP,portwatch_SLV_monthly.csv,export,yoy_log,1,"Estimated export volume, tonnes (PortWatch)"
+PW_IMP_CONT,portwatch_SLV_monthly.csv,import_container,yoy_log,1,"Estimated container imports, tonnes (PortWatch)"
